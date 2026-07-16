@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Code Metal — Due Diligence Report · July 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1b1e24;
+    --ink-soft: #4a4f58;
+    --ink-faint: #7d828c;
+    --paper: #faf8f4;
+    --paper-2: #f2efe8;
+    --card: #ffffff;
+    --line: #e5e1d8;
+    --steel: #232833;
+    --steel-2: #2e3442;
+    --copper: #c1682a;
+    --copper-soft: #f5e3d3;
+    --navy: #26436e;
+    --navy-soft: #dde7f3;
+    --green: #2e7d4f;
+    --green-soft: #e0efe6;
+    --red: #b3382e;
+    --red-soft: #f7e2e0;
+    --amber: #b07818;
+    --amber-soft: #f7edd8;
+    --serif: "Fraunces", Georgia, "Times New Roman", serif;
+    --sans: "Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    --mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+  a { color: var(--navy); text-decoration: none; border-bottom: 1px solid rgba(38,67,110,.3); }
+  a:hover { color: var(--copper); border-bottom-color: var(--copper); }
+
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 28px; }
+
+  /* ---------- HERO ---------- */
+  header.hero { background: linear-gradient(160deg, #171a21 0%, #232833 55%, #2b3140 100%); color: #eceef2; padding: 72px 0 0; position: relative; overflow: hidden; }
+  header.hero::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(circle at 82% 12%, rgba(193,104,42,.22), transparent 44%), radial-gradient(circle at 8% 90%, rgba(85,120,180,.14), transparent 42%); pointer-events: none; }
+  .hero-inner { position: relative; }
+  .kicker { font-family: var(--mono); font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #c9915f; margin-bottom: 22px; display: flex; align-items: center; gap: 12px; }
+  .kicker::after { content: ""; height: 1px; flex: 1; background: linear-gradient(90deg, rgba(201,145,95,.5), transparent); }
+  h1.title { font-family: var(--serif); font-weight: 900; font-size: clamp(42px, 6.5vw, 74px); line-height: 1.02; letter-spacing: -.015em; }
+  h1.title .metal { background: linear-gradient(105deg, #f5f6f8 20%, #b9c2d0 40%, #f2f3f5 52%, #8f99a8 70%, #dfe3e9 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .subtitle { margin-top: 20px; font-size: 18px; max-width: 640px; color: #b8bdc7; font-weight: 400; }
+  .subtitle strong { color: #e8ded2; font-weight: 600; }
+  .hero-meta { margin-top: 26px; font-family: var(--mono); font-size: 12.5px; color: #8d93a0; display: flex; flex-wrap: wrap; gap: 8px 26px; }
+  .hero-meta span b { color: #c9cfd9; font-weight: 500; }
+
+  .verdict-band { margin-top: 44px; background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.09); border-radius: 16px 16px 0 0; border-bottom: none; padding: 26px 30px; display: flex; gap: 34px; align-items: center; flex-wrap: wrap; backdrop-filter: blur(4px); }
+  .dial { width: 108px; height: 108px; border-radius: 50%; flex: none; background: conic-gradient(var(--copper) 0deg, #e0a458 225deg, rgba(255,255,255,.13) 225deg); display: grid; place-items: center; }
+  .dial-inner { width: 84px; height: 84px; border-radius: 50%; background: #20242e; display: grid; place-items: center; text-align: center; }
+  .dial-inner .num { font-family: var(--serif); font-size: 30px; font-weight: 700; color: #f0e5d8; line-height: 1; }
+  .dial-inner .of { font-family: var(--mono); font-size: 10px; color: #8d93a0; margin-top: 3px; }
+  .verdict-text h2 { font-family: var(--serif); font-size: 26px; font-weight: 700; color: #f3ede4; }
+  .verdict-text p { color: #b4bac5; font-size: 15px; max-width: 620px; margin-top: 8px; }
+  .verdict-text .chip-row { margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .vchip { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; padding: 5px 11px; border-radius: 999px; border: 1px solid rgba(224,164,88,.45); color: #e2ba8a; }
+
+  .stat-strip { background: #14161c; border-top: 1px solid rgba(255,255,255,.07); position: relative; }
+  .stats { display: grid; grid-template-columns: repeat(5, 1fr); }
+  .stat { padding: 22px 18px 24px; border-right: 1px solid rgba(255,255,255,.06); }
+  .stat:last-child { border-right: none; }
+  .stat .val { font-family: var(--serif); font-size: 27px; font-weight: 700; color: #f0ece4; letter-spacing: -.01em; }
+  .stat .val em { font-style: normal; color: var(--copper); }
+  .stat .lbl { font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: #7c828e; margin-top: 6px; line-height: 1.5; }
+  @media (max-width: 860px) { .stats { grid-template-columns: repeat(2, 1fr); } .stat { border-bottom: 1px solid rgba(255,255,255,.06); } }
+
+  /* ---------- TOC ---------- */
+  nav.toc { background: var(--paper-2); border-bottom: 1px solid var(--line); padding: 14px 0; position: sticky; top: 0; z-index: 50; }
+  nav.toc .wrap { display: flex; gap: 4px 22px; flex-wrap: wrap; }
+  nav.toc a { font-family: var(--mono); font-size: 11.5px; letter-spacing: .05em; color: var(--ink-soft); border: none; text-transform: uppercase; }
+  nav.toc a:hover { color: var(--copper); }
+
+  /* ---------- SECTIONS ---------- */
+  section { padding: 64px 0 8px; }
+  .sec-label { font-family: var(--mono); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--copper); display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .sec-label::before { content: ""; width: 34px; height: 2px; background: var(--copper); }
+  h2.sec-title { font-family: var(--serif); font-size: clamp(28px, 4vw, 40px); font-weight: 700; letter-spacing: -.015em; line-height: 1.12; margin-bottom: 22px; max-width: 760px; }
+  .lede { font-size: 17.5px; color: var(--ink-soft); max-width: 780px; }
+  .lede strong, .prose strong { color: var(--ink); }
+
+  .prose { max-width: 780px; color: var(--ink-soft); }
+  .prose p { margin-bottom: 16px; }
+  .prose h4 { font-family: var(--serif); font-size: 19px; color: var(--ink); margin: 26px 0 10px; }
+
+  /* callout */
+  .callout { max-width: 820px; margin: 30px 0 8px; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--copper); border-radius: 10px; padding: 22px 26px; }
+  .callout .co-label { font-family: var(--mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--copper); margin-bottom: 8px; }
+  .callout p { color: var(--ink-soft); font-size: 15.5px; }
+  .callout p strong { color: var(--ink); }
+
+  /* fact grid */
+  .fact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 30px; }
+  .fact { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+  .fact .f-lbl { font-family: var(--mono); font-size: 10.5px; letter-spacing: .13em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 7px; }
+  .fact .f-val { font-size: 14.5px; font-weight: 500; color: var(--ink); line-height: 1.5; }
+  @media (max-width: 820px) { .fact-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .fact-grid { grid-template-columns: 1fr; } }
+
+  /* funding */
+  .fund-wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 28px; margin-top: 32px; align-items: stretch; }
+  @media (max-width: 860px) { .fund-wrap { grid-template-columns: 1fr; } }
+  .fund-chart { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 26px 28px 30px; }
+  .fund-chart h4, .fund-note h4 { font-family: var(--serif); font-size: 19px; margin-bottom: 18px; }
+  .fbar-row { display: grid; grid-template-columns: 150px 1fr 76px; align-items: center; gap: 14px; margin-bottom: 18px; }
+  .fbar-row .r-lbl { font-size: 13px; font-weight: 600; }
+  .fbar-row .r-lbl small { display: block; font-family: var(--mono); font-size: 10.5px; color: var(--ink-faint); font-weight: 400; margin-top: 2px; }
+  .fbar { height: 26px; border-radius: 6px; background: var(--paper-2); overflow: hidden; position: relative; }
+  .fbar > i { display: block; height: 100%; border-radius: 6px; background: linear-gradient(90deg, #d98e4d, var(--copper)); }
+  .fbar.navy > i { background: linear-gradient(90deg, #4f74a8, var(--navy)); }
+  .fbar-row .r-amt { font-family: var(--mono); font-size: 13px; font-weight: 700; text-align: right; }
+  .stepup { margin-top: 24px; padding-top: 20px; border-top: 1px dashed var(--line); display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  .stepup .s-num { font-family: var(--serif); font-size: 42px; font-weight: 900; color: var(--copper); line-height: 1; }
+  .stepup .s-txt { font-size: 13.5px; color: var(--ink-soft); max-width: 330px; }
+  .fund-note { background: var(--steel); color: #c6cbd4; border-radius: 14px; padding: 26px 28px; }
+  .fund-note h4 { color: #f0e9de; }
+  .fund-note p { font-size: 14px; margin-bottom: 12px; }
+  .fund-note p strong { color: #ecd9c2; }
+  .fund-note .inv-list { font-family: var(--mono); font-size: 12px; line-height: 2; color: #a9b0bc; }
+
+  /* timeline */
+  .timeline { margin-top: 34px; position: relative; max-width: 820px; padding-left: 26px; }
+  .timeline::before { content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px; background: linear-gradient(180deg, var(--copper), var(--line)); }
+  .t-item { position: relative; padding: 0 0 26px 22px; }
+  .t-item::before { content: ""; position: absolute; left: -26px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--paper); border: 3px solid var(--copper); margin-left: 2px; }
+  .t-item.major::before { background: var(--copper); box-shadow: 0 0 0 4px var(--copper-soft); }
+  .t-date { font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: .08em; color: var(--copper); text-transform: uppercase; }
+  .t-body { font-size: 15px; color: var(--ink-soft); margin-top: 3px; max-width: 700px; }
+  .t-body strong { color: var(--ink); }
+
+  /* leadership cards */
+  .lead-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px; }
+  @media (max-width: 900px) { .lead-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .lead-grid { grid-template-columns: 1fr; } }
+  .lead-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; }
+  .lead-card .init { width: 46px; height: 46px; border-radius: 12px; background: var(--steel); color: #ecd9c2; font-family: var(--serif); font-weight: 700; font-size: 18px; display: grid; place-items: center; margin-bottom: 14px; }
+  .lead-card.founder .init { background: linear-gradient(135deg, var(--copper), #8f4a1c); color: #fff5ea; }
+  .lead-card h4 { font-family: var(--serif); font-size: 18px; font-weight: 700; }
+  .lead-card .role { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--copper); margin: 3px 0 10px; }
+  .lead-card p { font-size: 13.5px; color: var(--ink-soft); line-height: 1.6; }
+  .flag-card { border-style: dashed; border-color: #cfa76a; background: #fdf9f1; }
+  .flag-card .role { color: var(--amber); }
+
+  /* panel */
+  .panel-note { max-width: 780px; font-size: 13.5px; color: var(--ink-faint); background: var(--paper-2); border: 1px solid var(--line); border-radius: 10px; padding: 12px 18px; margin: 6px 0 30px; }
+  .expert { background: var(--card); border: 1px solid var(--line); border-radius: 16px; margin-bottom: 26px; overflow: hidden; }
+  .exp-head { padding: 24px 28px 20px; display: flex; gap: 20px; align-items: flex-start; border-bottom: 1px solid var(--line); background: linear-gradient(180deg, #fdfcfa, #ffffff); }
+  .exp-score { flex: none; width: 62px; height: 62px; border-radius: 50%; display: grid; place-items: center; }
+  .exp-score .in { width: 48px; height: 48px; border-radius: 50%; background: var(--card); display: grid; place-items: center; font-family: var(--serif); font-weight: 700; font-size: 18px; }
+  .exp-id { flex: 1; }
+  .exp-id .e-role { font-family: var(--mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--copper); }
+  .exp-id h3 { font-family: var(--serif); font-size: 22px; font-weight: 700; margin: 4px 0 2px; }
+  .exp-id .e-cred { font-size: 13px; color: var(--ink-faint); }
+  .exp-verdict { padding: 18px 28px; background: var(--copper-soft); font-size: 15px; color: #5c3517; border-bottom: 1px solid #eddccb; }
+  .exp-verdict strong { color: #46280f; }
+  .exp-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+  @media (max-width: 780px) { .exp-cols { grid-template-columns: 1fr; } }
+  .exp-col { padding: 22px 28px; }
+  .exp-col + .exp-col { border-left: 1px solid var(--line); }
+  @media (max-width: 780px) { .exp-col + .exp-col { border-left: none; border-top: 1px solid var(--line); } }
+  .exp-col h5 { font-family: var(--mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 12px; }
+  .exp-col.for h5 { color: var(--green); }
+  .exp-col.against h5 { color: var(--red); }
+  .exp-col ul { list-style: none; }
+  .exp-col li { font-size: 13.5px; color: var(--ink-soft); padding-left: 20px; position: relative; margin-bottom: 10px; line-height: 1.55; }
+  .exp-col.for li::before { content: "▲"; position: absolute; left: 0; top: 1px; font-size: 9px; color: var(--green); }
+  .exp-col.against li::before { content: "▼"; position: absolute; left: 0; top: 1px; font-size: 9px; color: var(--red); }
+  details.exp-full { border-top: 1px solid var(--line); }
+  details.exp-full summary { padding: 15px 28px; font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--navy); cursor: pointer; list-style: none; }
+  details.exp-full summary::before { content: "+ "; color: var(--copper); font-weight: 700; }
+  details.exp-full[open] summary::before { content: "− "; }
+  details.exp-full summary:hover { background: var(--paper-2); }
+  .exp-analysis { padding: 6px 28px 26px; font-size: 14.5px; color: var(--ink-soft); max-width: 860px; }
+  .exp-analysis p { margin-bottom: 14px; }
+  .exp-analysis strong { color: var(--ink); }
+  .exp-questions { padding: 0 28px 26px; }
+  .exp-questions h6 { font-family: var(--mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--navy); margin-bottom: 10px; }
+  .exp-questions ol { padding-left: 20px; }
+  .exp-questions li { font-size: 13.5px; color: var(--ink-soft); margin-bottom: 8px; }
+
+  /* comparison table */
+  .cmp-table { width: 100%; border-collapse: separate; border-spacing: 0; margin-top: 32px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .cmp-table th { font-family: var(--mono); font-size: 11px; letter-spacing: .13em; text-transform: uppercase; text-align: left; padding: 16px 18px; background: var(--steel); color: #d8dce3; }
+  .cmp-table th:nth-child(2) { color: #9fb4d4; }
+  .cmp-table th:nth-child(3) { color: #e2ba8a; }
+  .cmp-table td { padding: 16px 18px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--ink-soft); vertical-align: top; line-height: 1.55; }
+  .cmp-table td.dim { font-weight: 700; color: var(--ink); font-size: 13.5px; width: 15%; }
+  .cmp-table tr:nth-child(even) td { background: #fcfbf8; }
+  .edge { display: inline-block; font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: .08em; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+  .edge.rtx { background: var(--navy-soft); color: var(--navy); }
+  .edge.cm { background: var(--copper-soft); color: #8a4718; }
+  .edge.even { background: #e9e7e1; color: var(--ink-faint); }
+  .score-tally { margin-top: 14px; font-family: var(--mono); font-size: 12.5px; color: var(--ink-faint); }
+
+  /* risks */
+  .risk { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px 24px; margin-bottom: 14px; display: grid; grid-template-columns: 92px 1fr; gap: 20px; }
+  @media (max-width: 640px) { .risk { grid-template-columns: 1fr; gap: 8px; } }
+  .sev { align-self: start; justify-self: start; font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; }
+  .sev.high { background: var(--red-soft); color: var(--red); }
+  .sev.medium { background: var(--amber-soft); color: var(--amber); }
+  .sev.low { background: var(--green-soft); color: var(--green); }
+  .risk h4 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+  .risk p { font-size: 13.5px; color: var(--ink-soft); }
+  .risk .mit { margin-top: 10px; font-size: 13.5px; color: var(--ink-soft); background: var(--paper-2); border-radius: 8px; padding: 10px 14px; }
+  .risk .mit b { font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--green); display: block; margin-bottom: 4px; }
+
+  /* decision */
+  .decision { background: var(--steel); border-radius: 18px; color: #c9ced8; padding: 40px 42px; margin-top: 34px; }
+  .decision h3 { font-family: var(--serif); font-size: 27px; color: #f3ede2; margin-bottom: 24px; }
+  .dec-row { display: grid; grid-template-columns: 110px 1fr; gap: 20px; padding: 18px 0; border-top: 1px solid rgba(255,255,255,.09); }
+  .dec-row:first-of-type { border-top: none; }
+  .dec-tag { font-family: var(--mono); font-weight: 700; font-size: 13px; letter-spacing: .1em; }
+  .dec-tag.take { color: #7fc79b; }
+  .dec-tag.neg { color: #e0b568; }
+  .dec-tag.decline { color: #e08a80; }
+  .dec-row p { font-size: 14.5px; }
+  .dec-row p strong { color: #f0e6d6; }
+  @media (max-width: 600px) { .dec-row { grid-template-columns: 1fr; gap: 6px; } .decision { padding: 30px 24px; } }
+
+  /* checklist */
+  .check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 30px; }
+  @media (max-width: 780px) { .check-grid { grid-template-columns: 1fr; } }
+  .check { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px 16px 52px; position: relative; font-size: 13.5px; color: var(--ink-soft); }
+  .check::before { content: attr(data-n); position: absolute; left: 16px; top: 15px; width: 24px; height: 24px; border-radius: 8px; background: var(--copper-soft); color: #8a4718; font-family: var(--mono); font-size: 11px; font-weight: 700; display: grid; place-items: center; }
+  .check strong { color: var(--ink); display: block; margin-bottom: 3px; }
+
+  /* open questions */
+  .oq { max-width: 820px; margin-top: 26px; counter-reset: oq; }
+  .oq-item { border-bottom: 1px solid var(--line); padding: 14px 0 14px 46px; position: relative; font-size: 14.5px; color: var(--ink-soft); }
+  .oq-item::before { counter-increment: oq; content: counter(oq, decimal-leading-zero); position: absolute; left: 0; top: 15px; font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--copper); }
+  .oq-item strong { color: var(--ink); }
+
+  /* methodology + sources */
+  .method-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 28px 0; }
+  @media (max-width: 780px) { .method-grid { grid-template-columns: 1fr 1fr; } }
+  .m-stat { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; text-align: center; }
+  .m-stat .n { font-family: var(--serif); font-size: 30px; font-weight: 700; color: var(--copper); }
+  .m-stat .l { font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint); margin-top: 4px; line-height: 1.5; }
+  .src-groups { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 40px; margin-top: 24px; }
+  @media (max-width: 780px) { .src-groups { grid-template-columns: 1fr; } }
+  .src-group h5 { font-family: var(--mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--copper); margin-bottom: 10px; }
+  .src-group ul { list-style: none; }
+  .src-group li { font-size: 13px; margin-bottom: 7px; color: var(--ink-soft); overflow-wrap: anywhere; }
+
+  footer { margin-top: 70px; background: var(--steel); color: #8d93a0; padding: 44px 0 52px; font-size: 13px; }
+  footer .wrap { max-width: 860px; }
+  footer p { margin-bottom: 12px; }
+  footer strong { color: #c9cfd9; }
+  .divider { height: 1px; background: var(--line); margin: 56px 0 0; }
+
+  @media print {
+    nav.toc { display: none; }
+    details.exp-full { display: block; }
+    details.exp-full summary { display: none; }
+    details.exp-full .exp-analysis, details.exp-full .exp-questions { display: block !important; }
+    section { padding: 30px 0 4px; page-break-inside: avoid; }
+    header.hero { padding-top: 36px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div class="kicker">Confidential Career Due-Diligence Briefing · Deep Research Report</div>
+    <h1 class="title"><span class="metal">CODE METAL</span><br>Should You Make the Jump?</h1>
+    <p class="subtitle">An adversarially fact-checked assessment of <strong>Code Metal, Inc.</strong> (codemetal.ai) — the company, its founders, the money, and the job — weighed against staying at <strong>Raytheon (RTX), Farmington CT</strong>, for a software engineer and father of two young kids evaluating a <strong>mostly-remote role with travel</strong>.</p>
+    <div class="hero-meta">
+      <span>DATE&ensp;<b>July 15, 2026</b></span>
+      <span>SOURCES&ensp;<b>30+ fetched · 50+ claims verified</b></span>
+      <span>METHOD&ensp;<b>3-vote adversarial verification</b></span>
+      <span>PANEL&ensp;<b>4 expert lenses</b></span>
+    </div>
+
+    <div class="verdict-band">
+      <div class="dial" style="background: conic-gradient(var(--copper) 0deg, #e0a458 230deg, rgba(255,255,255,.13) 230deg);"><div class="dial-inner"><div class="num">6.4</div><div class="of">/ 10</div></div></div>
+      <div class="verdict-text">
+        <h2>Verdict: Conditional Yes — take the remote seat, not the deployed one</h2>
+        <p>Code Metal is a real, revenue-generating defense-tech business — ~$15.4M in verified USAF contract obligations, a claimed-profitable P&amp;L, $125M of fresh capital — so the paycheck is reasonably safe even though the $1.25B valuation means new-hire equity should be budgeted at exactly $0. The Boston-pay-against-Connecticut-costs arbitrage and a categorical upgrade in engineering craft justify the move — but only into a fully remote, low-travel role with every condition secured in writing before resigning. None of them is optional.</p>
+        <div class="chip-row">
+          <span class="vchip">Panel scores 6 · 7 · 6.5 · 6</span>
+          <span class="vchip">Paycheck: reasonably safe</span>
+          <span class="vchip">Equity: budget at $0</span>
+          <span class="vchip">Travel % = the swing variable</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="stat-strip">
+    <div class="wrap">
+      <div class="stats">
+        <div class="stat"><div class="val">$1.25<em>B</em></div><div class="lbl">Valuation — Series B<br>(Feb 19, 2026)</div></div>
+        <div class="stat"><div class="val">~$178<em>M</em></div><div class="lbl">Total raised across<br>3 rounds since 2023</div></div>
+        <div class="stat"><div class="val">$15.4<em>M</em></div><div class="lbl">USAF prime contracts verified on USAspending.gov</div></div>
+        <div class="stat"><div class="val">~59 <em>+22</em></div><div class="lbl">Employees + open roles<br>(~35–40% expansion wave)</div></div>
+        <div class="stat"><div class="val">0</div><div class="lbl">Employee reviews anywhere<br>(Glassdoor · Indeed · Blind)</div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="wrap">
+    <a href="#summary">Summary</a>
+    <a href="#company">Company</a>
+    <a href="#funding">Funding</a>
+    <a href="#timeline">Timeline</a>
+    <a href="#people">Leadership</a>
+    <a href="#panel">Expert Panel</a>
+    <a href="#compare">RTX vs CM</a>
+    <a href="#connecticut">The CT Reality</a>
+    <a href="#risks">Risks</a>
+    <a href="#decision">Decision</a>
+    <a href="#questions">Questions</a>
+    <a href="#method">Method</a>
+  </div>
+</nav>
+
+<!-- ================= EXEC SUMMARY ================= -->
+<section id="summary">
+  <div class="wrap">
+    <div class="sec-label">01 · Executive Summary</div>
+    <h2 class="sec-title">The company is real. The entry price is the problem.</h2>
+    <div class="prose">
+      <p><strong>The company is real, and the paycheck is probably safe.</strong> Code Metal is not a press-release startup: USAspending.gov independently confirms four U.S. Air Force prime contracts totaling ~$15.4M in obligations — including the $12.15M WARMATRIX SBIR Phase III behind the AI wargaming system the USAF declared operational at its March 2026 GE 26 wargame (almost certainly Code Metal's work, though no public source names them). The company was on contract for eight figures (≥$10M) of 2025 revenue, counts L3Harris, RTX, and Toshiba as corroborated customers, told WIRED it is already profitable and cash-flow positive, and layered $125M of Series B capital (February 2026, led by Salesforce Ventures) on top — with 22 open roles posted May–July 2026, a first acquisition (SPT, creating an Advanced RF Group), and an ex-Tableau CEO installed as President/COO. The panel's judgment: insolvency risk over a 3–4 year horizon is low (estimate). The valuation risk lives in the equity, not the salary.</p>
+      <p><strong>The entry price is the problem, so the equity must be valued at zero.</strong> The $1.25B Series B valuation — a 5× step-up from the $250M Series A in roughly 99 days — implies about 40–125× (estimate) contracted revenue, at or above the 17–50× band Fortune documents as defense-tech bubble territory. New-hire options would be struck off a 409A anchored to that preferred price, behind ~$178M of liquidation preferences. Underneath: the profitability claim is a single company-sourced statement with no disclosed revenue figures; the $12.15M WARMATRIX contract is <em>~79% of verified federal obligations</em> and its period of performance ends August 31, 2026 — weeks after a July joiner starts — with no publicly confirmed follow-on; revenue concentrates in roughly a half-dozen accounts, two of which (RTX, Bosch) are also investors; and the core translation product is being commoditized from three directions at once — frontier labs, DARPA-funded open tooling (TRACTOR, c2rust), and customers' own in-house AI (USAF DAFBOT, Lockheed's 8,000-engineer AI Factory). Real business, momentum price: the panel's expected equity value for a post-Series-B joiner is a lottery ticket, not a wealth plan.</p>
+      <p><strong>For this candidate specifically, the move works only as a written-terms, low-travel remote role — and the hedges are what make it survivable.</strong> The Connecticut arbitrage is genuine: Code Metal's postings carry no geo-adjustment language and promise the "upper end of the salary range," so a Boston/national band — plausibly a 30–60% cash raise (estimate) over his ~$112–153K RTX Farmington baseline — gets spent against $579.5K Farmington housing (vs. Greater Boston's $1.03M) and CT childcare that runs $5,000–8,700/yr cheaper per child, with MA taxing only physical Boston days and CT crediting them. Two traps define the family risk. First, <em>clearance</em>: unless Code Metal's incoming FSO reads him on in DISS against a specific classified contract (NISPOM forbids parking clearances), his eligibility drops to "current" and lapses after ~24 months — and classified sessions can never happen at home, so some travel is structural. Second, <em>role selection</em>: the fully-remote M&amp;S postings state no travel percentage at all (an unbounded blank), while the Forward Deployed Engineer spec runs 30–75% — a level the family research says costs more nights away from two young kids than any commute. The offsetting comfort is Connecticut's cleared-hiring safety net — Electric Boat, Sikorsky, Pratt's F135 work running to ~2030, 1,000+ cleared CT openings averaging ~$145K — meaning even the failure branch is recoverable without relocation. And staying put is not the riskless default it appears: Farmington is a corporate/enterprise-services campus, and RTX's record $268B backlog protects programs, not shared services.</p>
+    </div>
+    <div class="callout">
+      <div class="co-label">Bottom Line</div>
+      <p><strong>Go — but only on paper, and only into the right seat.</strong> The deal works only as a fully remote, low-travel role (the Modeling &amp; Simulation track, never the 30–75%-travel Forward Deployed seat) with five things in writing before resigning: a base salary roughly 20–25% (estimate) above his actual RTX total comp, a travel cap of ~25% or less (roughly 2–4 nights/month), a DISS read-on to a specific classified contract, a severance clause, and family hedges bound in advance — portable own-occupation disability and term life plus 6–9 months of cash. If Code Metal will put all of that on paper, the pay arbitrage plus categorically better engineering work beats an enterprise-services desk at RTX. If it won't, <strong>that refusal is itself the diligence result</strong> — stay.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMPANY ================= -->
+<section id="company">
+  <div class="wrap">
+    <div class="sec-label">02 · The Company</div>
+    <h2 class="sec-title">Provable AI code translation for systems where failure isn't an option</h2>
+    <p class="lede">Code Metal (founded 2023, Boston) builds an AI platform that <strong>translates and modernizes code with mathematical verification</strong> — converting Python, MATLAB, C++, and Julia into Rust, VHDL, CUDA, and MISRA&nbsp;C for defense, aerospace, automotive, semiconductor, and robotics customers. Its differentiator: generated test harnesses at every translation step, and a system that <em>refuses</em> translations it cannot prove correct. CEO Peter Morales: <em>"There's no way to generate an error. The software will just say, there's no solution for this."</em></p>
+
+    <div class="fact-grid">
+      <div class="fact"><div class="f-lbl">Founded</div><div class="f-val">2023 · Boston, MA — by Peter Morales &amp; Alex Showalter-Bucher (ex-BAE / MIT Lincoln Lab); launched with 7 employees</div></div>
+      <div class="fact"><div class="f-lbl">Offices &amp; Remote</div><div class="f-val">HQ 201 Washington St (Downtown Boston) · Seaport hub at 12 Channel St · San Francisco hub · <strong>5 of 22 open roles fully remote</strong>, incl. two cleared Modeling &amp; Simulation engineering roles</div></div>
+      <div class="fact"><div class="f-lbl">Stage</div><div class="f-val">Series B (Feb 19, 2026), led by Salesforce Ventures · first acquisition (SPT) completed June 2026</div></div>
+      <div class="fact"><div class="f-lbl">Revenue Signal</div><div class="f-val">≥$10M contracted for 2025 (company); ~$15.4M USAF prime contracts verified on USAspending.gov; claims profitable &amp; cash-flow positive (unaudited)</div></div>
+      <div class="fact"><div class="f-lbl">Verified Customers</div><div class="f-val">U.S. Air Force · L3Harris · RTX · Toshiba · X-Press Feeders. <em>Boeing, Collins Aerospace &amp; NVIDIA logos could not be verified as customers.</em></div></div>
+      <div class="fact"><div class="f-lbl">Headcount</div><div class="f-val">~59 (ZoomInfo/CB Insights; LinkedIn band 51–200) with 22 open roles posted May–July 2026 — a ~35–40% expansion wave</div></div>
+      <div class="fact"><div class="f-lbl">Benefits (per job postings)</div><div class="f-val">100% health premium coverage (medical/dental/vision) · 5% 401(k) match · uncapped vacation · flexible hybrid/remote · relocation aid</div></div>
+      <div class="fact"><div class="f-lbl">Comp Transparency</div><div class="f-val">Zero posted salary ranges (comp display disabled on all 22 postings) · no levels.fyi entries · no H1B/LCA records · equity never mentioned in postings</div></div>
+      <div class="fact"><div class="f-lbl">Clearance Posture</div><div class="f-val">Multiple roles require active Secret/TS clearance (US citizenship) · hiring a Facility Security Officer — consistent with cleared-facility work</div></div>
+    </div>
+
+    <div class="callout">
+      <div class="co-label">Flagship (Very Likely) Win — Verified in Federal Data</div>
+      <p>Code Metal holds four Department of the Air Force prime contracts totaling <strong>~$15.4M obligated</strong>, the largest a <strong>$12.15M SBIR Phase III for "WARMATRIX" wargaming software</strong> ($17.4M with options). The USAF declared its AI-enabled WarMatrix system <strong>operational</strong> at the GE 26 Benchmark Wargame in March 2026 — seeking simulations "10,000× faster than real time." Public articles don't name the developer, but Code Metal's contract is explicitly titled WARMATRIX. Caveat: this contract's period of performance ends <strong>August 31, 2026</strong> — six weeks from this report — making follow-on status a critical diligence question.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FUNDING ================= -->
+<section id="funding">
+  <div class="wrap">
+    <div class="sec-label">03 · The Money</div>
+    <h2 class="sec-title">From seed to unicorn in 19 months — including a 5× markup in 99 days</h2>
+
+    <div class="fund-wrap">
+      <div class="fund-chart">
+        <h4>Capital raised by round</h4>
+        <div class="fbar-row">
+          <div class="r-lbl">Pre-seed + Seed<small>Jul 2024 · Shield Capital / J2</small></div>
+          <div class="fbar"><i style="width:13.2%"></i></div>
+          <div class="r-amt">$16.5M</div>
+        </div>
+        <div class="fbar-row">
+          <div class="r-lbl">Series A<small>Nov 12, 2025 · Accel · @$250M</small></div>
+          <div class="fbar"><i style="width:29.2%"></i></div>
+          <div class="r-amt">$36.5M</div>
+        </div>
+        <div class="fbar-row">
+          <div class="r-lbl">Series B<small>Feb 19, 2026 · Salesforce Ventures · @$1.25B</small></div>
+          <div class="fbar navy"><i style="width:100%"></i></div>
+          <div class="r-amt">$125M</div>
+        </div>
+        <div class="stepup">
+          <div class="s-num">5×</div>
+          <div class="s-txt"><strong>Valuation step-up in ~99 days</strong> ($250M → $1.25B, Nov 12 → Feb 19) with no plausible 5× change in fundamentals in that window. New hires' options strike off the post-markup 409A.</div>
+        </div>
+      </div>
+      <div class="fund-note">
+        <h4>What the panel reads into it</h4>
+        <p><strong>Strength:</strong> ~$178M raised, claimed profitability, and a ~60-person team → solvency risk is minimal; est. 4+ years of runway even if the profitability claim flatters.</p>
+        <p><strong>Caution:</strong> $1.25B on $10–30M revenue ≈ <strong>40–125×</strong> — at or above the 17–50× multiples Fortune flags as defense-tech bubble territory. ~$178M of liquidation preferences sit ahead of employee common stock.</p>
+        <p><strong>Cozy corner:</strong> the Series B lead's (Salesforce Ventures) former executive became President/COO the same day the round was announced; RTX and Bosch are simultaneously investors <em>and</em> customers; the board is undisclosed.</p>
+        <div class="inv-list">
+          INVESTORS — Salesforce Ventures · Accel ·<br>
+          B Capital · RTX Ventures · Bosch Ventures ·<br>
+          Shield Capital · J2 Ventures · Smith Point ·<br>
+          Overmatch · AE Ventures · Fulcrum
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TIMELINE ================= -->
+<section id="timeline">
+  <div class="wrap">
+    <div class="sec-label">04 · Trajectory</div>
+    <h2 class="sec-title">Three years, compressed</h2>
+    <div class="timeline">
+      <div class="t-item"><div class="t-date">2023</div><div class="t-body"><strong>Founded in Boston</strong> by Peter Morales (ex-BAE F-35, MIT Lincoln Lab, Microsoft HoloLens) and Alex Showalter-Bucher (decade at MIT Lincoln Lab). Launches with 7 employees.</div></div>
+      <div class="t-item"><div class="t-date">Jul 23, 2024</div><div class="t-body"><strong>$16.5M seed announced</strong> ($13M led by Shield Capital + $3.45M pre-seed led by J2 Ventures). Already generating revenue.</div></div>
+      <div class="t-item"><div class="t-date">Aug–Sep 2024</div><div class="t-body"><strong>First direct USAF contracts:</strong> SBIR Phase I "Strategic Engine" ($144.7K) and "CTF AI Training Arena" ($1.28M).</div></div>
+      <div class="t-item"><div class="t-date">Dec 2024</div><div class="t-body"><strong>Ayon Basumallik joins as SVP Engineering &amp; Product</strong> (ex-Lightmatter; ex-MathWorks MATLAB language core architect).</div></div>
+      <div class="t-item"><div class="t-date">Apr 29, 2025</div><div class="t-body"><strong>Laura Shen joins as SVP of Growth</strong> (ex-NSC Director for China, Treasury, Uber); later promoted to EVP.</div></div>
+      <div class="t-item"><div class="t-date">Sep 30, 2025</div><div class="t-body"><strong>USAF signs $12.15M WARMATRIX SBIR Phase III</strong> ($17.4M with options) — the largest verified contract; period of performance through Aug 31, 2026.</div></div>
+      <div class="t-item major"><div class="t-date">Nov 12, 2025</div><div class="t-body"><strong>$36.5M Series A at $250M valuation</strong>, led by Accel, with RTX Ventures and Bosch Ventures. Company discloses eight figures on contract for 2025.</div></div>
+      <div class="t-item major"><div class="t-date">Feb 19, 2026</div><div class="t-body"><strong>$125M Series B at $1.25B valuation</strong>, led by Salesforce Ventures — a 5× step-up in ~99 days. Ex-Tableau CEO Ryan Aytay joins as President &amp; COO. Company tells WIRED it is profitable and cash-flow positive.</div></div>
+      <div class="t-item"><div class="t-date">Mar 27, 2026</div><div class="t-body"><strong>USAF declares AI-enabled WarMatrix operational</strong> at the GE 26 Benchmark Wargame (Code Metal very likely the developer per contract title, though not publicly named).</div></div>
+      <div class="t-item"><div class="t-date">Jun 25, 2026</div><div class="t-body"><strong>Acquires Signal Processing Technologies</strong> (first acquisition, terms undisclosed), creating the Advanced RF Group led by SPT founders Joe Farkas and Dr. Brandon Hombs (ex-BAE, multiple DARPA programs).</div></div>
+      <div class="t-item"><div class="t-date">May–Jul 2026</div><div class="t-body"><strong>Aggressive hiring push:</strong> 22 open roles (all posted May 22 – Jul 2) on a ~59-person base across Boston, SF, and remote. No salary ranges posted; FSO role open.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LEADERSHIP ================= -->
+<section id="people">
+  <div class="wrap">
+    <div class="sec-label">05 · The People</div>
+    <h2 class="sec-title">Defense-research founders, enterprise-software operators</h2>
+    <p class="lede">The leadership bench is unusually deep for a ~60-person company — MIT Lincoln Laboratory research pedigree fused, post-Series-B, with Salesforce-grade commercial operators. Notably, the executive ranks have unusually tight ties to the investor base.</p>
+
+    <div class="lead-grid">
+      <div class="lead-card founder">
+        <div class="init">PM</div>
+        <h4>Peter Morales</h4>
+        <div class="role">Co-Founder &amp; CEO</div>
+        <p>~Decade at BAE Systems writing ML that helps the F-35 counter enemy radar — where the Code Metal idea was born. Founding member of MIT Lincoln Laboratory's AI Technology Group (USAF automation/robotics). Microsoft HoloLens computer vision. Founded Mint State Labs (Techstars) — <strong>acquired by Orange Comet, Dec 2022</strong>, a prior exit — then served as its technology chief.</p>
+      </div>
+      <div class="lead-card founder">
+        <div class="init">AS</div>
+        <h4>Alex Showalter-Bucher</h4>
+        <div class="role">Co-Founder &amp; SVP Technology</div>
+        <p>A decade at MIT Lincoln Laboratory on ML/AI; programs with the Navy, Army, and DHS. CTO of Mint State Labs, then Director of Engineering at Orange Comet — the same exit path as Morales. Dual master's (CS + EE), BA Physics. (B&nbsp;Capital calls him "CTO"; the official title is SVP of Technology.)</p>
+      </div>
+      <div class="lead-card">
+        <div class="init">RA</div>
+        <h4>Ryan Aytay</h4>
+        <div class="role">President &amp; COO · Feb 2026</div>
+        <p><strong>Former CEO of Tableau</strong>; 19 years at Salesforce — first role running corp dev &amp; Salesforce Ventures, later Chief Business Officer under Benioff, Co-CEO of Quip, Tableau President/CRO then CEO (2023). Left Salesforce Feb 2026; unveiled at Code Metal two weeks later, alongside the Salesforce Ventures–led round. Enterprise scaling muscle — and a strikingly cozy investor-operator loop.</p>
+      </div>
+      <div class="lead-card">
+        <div class="init">LS</div>
+        <h4>Laura Shen</h4>
+        <div class="role">EVP &amp; Head of Growth · Apr 2025</div>
+        <p>Former <strong>National Security Council Director for China</strong> (2021–23); ~8 years in senior U.S. Treasury roles; Uber growth during hypergrowth; Oliver Wyman; Morgan Stanley; U.S. Senate defense/foreign-policy work. Princeton AB, Johns Hopkins SAIS MA, Wharton MBA. Atlantic Council Nonresident Senior Fellow.</p>
+      </div>
+      <div class="lead-card">
+        <div class="init">JP</div>
+        <h4>Jennifer Paau</h4>
+        <div class="role">SVP BizOps &amp; Strategy</div>
+        <p>Previously COO of legal-tech unicorn Ironclad and COO of SalesforceIQ; director-level Salesforce roles; Executive-in-Residence at <strong>Accel</strong> (which led the Series A). Career history sourced from aggregators — treat details as likely rather than verified.</p>
+      </div>
+      <div class="lead-card">
+        <div class="init">OU</div>
+        <h4>Octavian Udrea</h4>
+        <div class="role">Chief Scientist</div>
+        <p>UMD Computer Science PhD; ~20 years at <strong>IBM Research</strong> (T.J. Watson — IBM Streams, defense auto-ML, Scenario Planning Advisor) and Dataminr (Principal Research Scientist). 5,000+ citations, h-index 28.</p>
+      </div>
+      <div class="lead-card">
+        <div class="init">RF</div>
+        <h4>Joe Farkas &amp; Dr. Brandon Hombs</h4>
+        <div class="role">Advanced RF Group · via SPT, Jun 2026</div>
+        <p>SPT founders, ex-BAE Systems. Led work on DARPA DIMA, CommEx, BLADE, ARC, POSYDON, and TEAC; built the 2nd-place radio in DARPA's 2017 Spectrum Collaboration Challenge. Deepen the defense/RF center of gravity.</p>
+      </div>
+      <div class="lead-card flag-card">
+        <div class="init">⚑</div>
+        <h4>Open Question: Ayon Basumallik</h4>
+        <div class="role">SVP Engineering &amp; Product — status unclear</div>
+        <p>Hired Dec 2024 with fanfare (ex-Lightmatter VP; MATLAB core architect) but <strong>absent from the current About-page executive list</strong>, while LinkedIn still shows him at Code Metal. Possibly just a curated exec page — but "who runs engineering day-to-day?" is a must-ask interview question.</p>
+      </div>
+      <div class="lead-card flag-card">
+        <div class="init">?</div>
+        <h4>Board of Directors</h4>
+        <div class="role">Not publicly disclosed</div>
+        <p>No board seats were announced with any round. Accel's Steve Loughlin (Series A lead) and Salesforce Ventures' Rob Keith (Series B) are plausible investor directors, but unconfirmed. For a $1.25B company, governance opacity is worth probing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PANEL ================= -->
+<section id="panel">
+  <div class="wrap">
+    <div class="sec-label">06 · The Expert Panel</div>
+    <h2 class="sec-title">Four lenses on one decision</h2>
+    <p class="panel-note"><strong>Disclosure:</strong> the four panelists below are AI-simulated domain perspectives — analytical personas, not real individuals. Each was constrained to reason exclusively from the verified research dossier and to label all estimates as estimates. Their sources are cited in §12.</p>
+
+    <!-- VC ANALYST -->
+    <div class="expert">
+      <div class="exp-head">
+        <div class="exp-score" style="background: conic-gradient(var(--copper) 216deg, var(--line) 216deg);"><div class="in">6</div></div>
+        <div class="exp-id">
+          <div class="e-role">Venture &amp; Financial Diligence</div>
+          <h3>The VC Analyst</h3>
+          <div class="e-cred">Persona: growth-equity &amp; defense-tech financial due diligence; ex-aerospace &amp; defense equity research</div>
+        </div>
+      </div>
+      <div class="exp-verdict"><strong>Verdict:</strong> Code Metal is a real, revenue-generating and possibly profitable business whose paycheck is reasonably safe and whose Boston-band-pay-against-Connecticut-costs arbitrage is genuinely attractive for this candidate — but a July 2026 joiner should value the equity near zero in median scenarios, because the $1.25B price already assumes flawless execution against commoditizing competition.</div>
+      <div class="exp-cols">
+        <div class="exp-col for">
+          <h5>The Bull Case</h5>
+          <ul>
+            <li>Traction is independently verifiable, not just press-release claims: ~$15.4M in USAF prime contract obligations on USAspending.gov, eight figures on contract for 2025, corroborated customers (L3Harris, RTX, Toshiba, USAF "programs of record") — plus the USAF declared WarMatrix operational in March 2026.</li>
+            <li>Income reliability is better than the startup label suggests: a claimed profitable, cash-flow-positive business layered with $125M of fresh capital makes insolvency over a 3–4 year horizon a low risk (estimate) — the equity, not the paycheck, carries the valuation risk.</li>
+            <li>The remote-from-CT pay arbitrage is real: no geo-adjustment language in any posting, "upper end of the salary range" philosophy — plausibly a 30–60% cash raise (estimate) over the ~$112–153K RTX Connecticut baseline, spent against Farmington housing and childcare costs.</li>
+            <li>Investor and operator quality creates downside optionality: Accel, Salesforce Ventures, B Capital, Shield on the cap table, an ex-Tableau CEO as COO, and RTX as investor-customer means a natural strategic acquirer exists even in a middling scenario.</li>
+            <li>The company is scaling into demand, not retrenching: 22 open roles, a first acquisition (SPT → Advanced RF Group), headcount roughly doubling per third-party trackers.</li>
+          </ul>
+        </div>
+        <div class="exp-col against">
+          <h5>The Bear Case</h5>
+          <ul>
+            <li>Entry price is the core problem: $1.25B against $10–30M contracted revenue implies ~40–125× (estimate), at or above Fortune's 17–50× bubble band — the 5× step-up in ~99 days is momentum pricing, and post-Series-B options can be dead money for years even if the company executes.</li>
+            <li>Revenue concentration and timing: the $12.15M WARMATRIX Phase III is <strong>~79% of verified federal obligations</strong> and ends August 31, 2026 — weeks after a July start — with no publicly confirmed follow-on; ~6 named accounts, two of which (RTX, Bosch) are also investors.</li>
+            <li>The profitability claim is a single company-sourced statement via WIRED with zero disclosed revenue figures — unauditable for a candidate trading RTX's income reliability for it.</li>
+            <li>Commoditization attacks from three directions at once: frontier labs (Anthropic's COBOL guidance knocked 13% off IBM; eight rivals hold Pentagon classified-network deals), DARPA-funded open tooling (TRACTOR, c2rust), and customers' in-house AI (USAF DAFBOT, Lockheed's 8,000-engineer AI Factory).</li>
+            <li>Governance coziness blurs price and revenue quality: Salesforce Ventures led the round the same day a 19-year Salesforce veteran became President/COO; an Accel EIR alum sits in the C-suite; the board is undisclosed; ~$178M of preferences sit ahead of common.</li>
+          </ul>
+        </div>
+      </div>
+      <details class="exp-full">
+        <summary>Full analysis</summary>
+        <div class="exp-analysis">
+          <p><strong>Real revenue, but a narrow and verifiable-only-in-part base.</strong> Code Metal's traction is genuine by startup standards: its own Series A release claimed eight figures (≥$10M) on contract for 2025, and USAspending.gov independently confirms four Department of the Air Force prime contracts totaling ~$15.4M obligated. But the composition matters. The $12.15M WARMATRIX SBIR Phase III is roughly 79% of those verified obligations, and its period of performance ends August 31, 2026 — about six weeks after this candidate would start. The USAF declared an AI-enabled WarMatrix system operational at its March 2026 GE 26 wargame (almost certainly Code Metal's work, though no public source names them), which argues for a follow-on but is not a signed one. Beyond the USAF: L3Harris, RTX, and Toshiba are corroborated customers across perhaps a half-dozen named accounts, implying seven-figure average account size — so one recompete or one lost prime materially moves revenue. Two of the logos (RTX, Bosch) are also investors, which later-stage diligence would discount as revenue quality.</p>
+          <p><strong>Profitability is a company-sourced claim, not an audited fact.</strong> The "already profitable, positive cash flow" line came from the company via WIRED, with zero revenue figures disclosed at the Series B. It is plausible (SBIR-heavy, services-flavored revenue) and distinguishes Code Metal from the burning-millions archetype in Fortune's bubble reporting — but it is unverifiable. That said, with $125M raised in February 2026 layered on top, insolvency risk over a 3–4 year horizon looks low even if profitability is soft; the paycheck is probably safe (estimate). The unknowns are burn expansion — 22 open roles posted May–July 2026 and the undisclosed-terms SPT acquisition in June — which is why cash-versus-stock deal terms and remaining runway belong on the question list.</p>
+          <p><strong>The funding trajectory is momentum pricing, and Fortune's bubble framework applies directly.</strong> $16.5M seed (July 2024) → $36.5M A at $250M (November 12, 2025) → $125M B at $1.25B (February 19, 2026) is a 5× step-up in ~99 days with no plausible 5× change in fundamentals in that window. Against $10–30M of trailing/contracted revenue, $1.25B implies roughly 40–125× (estimate) — at or above the 17–50× range Fortune presents as bubble territory amid a record $19.8B Q1 2026 and insiders warning "the music's going to stop." The coziness compounds it: Salesforce Ventures led the B the same day ex-Tableau CEO Ryan Aytay — a 19-year Salesforce veteran whose first Salesforce role was running corp dev and Salesforce Ventures — was announced as President/COO; SVP BizOps Jennifer Paau is an Accel EIR alum (Accel led the A); RTX both invests and buys. These are top-tier names, but this was not arm's-length price discovery.</p>
+          <p><strong>Honest equity math for a July 2026 joiner is sobering.</strong> Assume a 0.05–0.10% senior-engineer grant, options struck off a 409A anchored to the $1.25B preferred, with ~$178M of liquidation preferences ahead of common. All figures are estimates. <strong>Bull:</strong> a $5B strategic exit in 5–6 years with ~25–30% further dilution yields roughly $1.5–2.5M pre-tax — but requires growing through a 40–125× entry multiple while frontier labs, DARPA-funded open tooling, and customers' in-house AI commoditize translation. <strong>Base:</strong> strong execution with multiple compression leaves the company worth ~$1.25B for years; option spread ~$0–150K. <strong>Bear:</strong> a defense-tech reset or exit near/below the preference stack leaves options underwater — $0. Expected value: low-to-mid six figures — a lottery ticket, not a wealth plan. Pre-Series-A employees have a 5× cushion; this candidate would not.</p>
+          <p><strong>Exit paths skew strategic, not IPO.</strong> Natural acquirers are RTX (already an investor-customer), other primes, or enterprise software via the Salesforce nexus; an IPO requires revenue an order of magnitude larger. The SPT acquisition deepens rather than diversifies defense exposure, tying outcomes to DoD budgets and memory-safety mandates that can shift with a continuing resolution or de-escalation.</p>
+          <p><strong>The remote-from-Connecticut angle is where the financial math genuinely favors the move.</strong> No geo-adjustment language appears in any posting; the philosophy is "upper end of the salary range" (a Finance Manager posting showed $120–180K), and defense-tech startup seniors benchmark toward $300K+ all-in (Anduril median $310K). Against the candidate's baseline — Hartford-area RTX SWE median ~$112K, Farmington senior ~$153K — a Boston/national-band offer is plausibly a 30–60% cash raise (estimate) spent against Farmington costs: $579.5K median homes vs. Greater Boston's $1.03M, and childcare $5–8.7K/year cheaper per child. Taxes are clean: MA taxes only physical Boston days, CT credits them — an extra filing, not double tax. Benefits roughly wash: 100% health premiums beat RTX, but RTX's 4% match plus 3–7% age-based contribution out-earns Code Metal's 5% match. The one financial-adjacent trap: role selection — a 30–75%-travel FDE seat converts the arbitrage into absence; the fully remote M&amp;S postings list no travel percentage at all.</p>
+        </div>
+        <div class="exp-questions">
+          <h6>Questions this lens says to ask</h6>
+          <ol>
+            <li>The WARMATRIX Phase III period of performance ends August 31, 2026 — is a follow-on, production, or expanded program-of-record contract already signed, and what does the USAF pipeline look like for FY27?</li>
+            <li>What was actual recognized revenue for 2025 and year-to-date 2026, and what is the split between defense (USAF and primes) and commercial (Toshiba, automotive, semiconductor)?</li>
+            <li>When you say "profitable with positive cash flow," is that GAAP net income or an adjusted basis — and what is current monthly net burn including SPT integration and the 22 open hires?</li>
+            <li>Was the SPT acquisition paid in cash, stock, or a mix, and how much of the $125M Series B remains on the balance sheet today?</li>
+            <li>What is the current 409A common price relative to the $1.25B preferred, what exact share count and fully diluted percentage would my grant represent, and is there any refresh or secondary/tender program for employees?</li>
+            <li>Is compensation geo-adjusted for a Connecticut-based remote employee, or is there a single national band — and what is the specific salary band for this role?</li>
+            <li>For this specific role, what is the contractual versus practical expectation for time in Boston or at customer sites (days per month) — and could it drift toward the 30–75% travel specified for Forward Deployed Engineers?</li>
+            <li>Will Code Metal sponsor my clearance in DISS under its facility clearance against a classified-contract access need (keeping it active), or would it drop to "current" and start the ~24-month lapse clock?</li>
+            <li>What percentage of revenue comes from the top account and from investor-customers (RTX, Bosch), and how does the plan absorb a continuing resolution or a deprioritization of memory-safety modernization?</li>
+          </ol>
+        </div>
+      </details>
+    </div>
+
+    <!-- DEFENSE CAREER -->
+    <div class="expert">
+      <div class="exp-head">
+        <div class="exp-score" style="background: conic-gradient(var(--green) 252deg, var(--line) 252deg);"><div class="in">7</div></div>
+        <div class="exp-id">
+          <div class="e-role">Defense-Industry Career Strategy</div>
+          <h3>The Defense-Career Strategist</h3>
+          <div class="e-cred">Persona: 20 years placing cleared software engineers across primes and venture-backed defense startups</div>
+        </div>
+      </div>
+      <div class="exp-verdict"><strong>Verdict:</strong> For this Connecticut-rooted cleared engineer, a remote Code Metal role strengthens rather than risks his defense career — provided he negotiates a DISS read-on to a classified contract at hire so his clearance stays active — because the RTX investor-customer bridge and Connecticut's deep cleared-hiring safety net make even the startup-failure branch recoverable without relocation, while staying at a cost-cut-exposed corporate enterprise-services campus is itself not the safe option it appears.</div>
+      <div class="exp-cols">
+        <div class="exp-col for">
+          <h5>The Bull Case</h5>
+          <ul>
+            <li>RTX is both an investor (Series A via RTX Ventures, Series B directly) and a repeat-named customer — the incumbent prime is literally on the cap table, giving him an unusually warm, referenceable bridge back into RTX or other primes if the startup falters.</li>
+            <li>Code Metal is building genuine cleared infrastructure: an open FSO requisition chartered to maintain the FCL, USAF prime contracts (~$15.4M obligated), and two fully-remote M&amp;S roles requiring an active Secret — evidence a remote hire can be sponsored in DISS against a classified contract and keep his clearance active.</li>
+            <li>The Connecticut safety net is deep enough that failure doesn't force relocation: Pratt's F135 work funded to roughly 2030 with operations guaranteed through 2029, Electric Boat hiring ~2,250 in Groton in 2026 plus a 4,000–5,000-person Waterford engineering center, Sikorsky funded into 2027+, RTRC, and 1,000+ cleared CT openings averaging ~$145K.</li>
+            <li>Under the success scenario, 3–5 years at a profitable defense unicorn with USAF program-of-record delivery (WarMatrix declared operational March 2026) reads far stronger than the same years at a corporate enterprise-services campus — defense-career-deepening work, not a detour.</li>
+            <li>Staying put is not riskless: his Farmington campus is a corporate/enterprise-services hub (payroll, procurement, digital transformation), not a funded-program site — such functions are historically more exposed to consolidation than the program engineering RTX's record $268B backlog actually protects.</li>
+          </ul>
+        </div>
+        <div class="exp-col against">
+          <h5>The Bear Case</h5>
+          <ul>
+            <li>Remote + unclassified is the clearance trap: unless Code Metal's FSO reads him on in DISS against a specific classified contract (NISPOM 32 CFR 117.10 forbids parking clearances), his eligibility drops to "current" and quietly lapses after ~24 months — the single outcome that genuinely damages defense-career continuity.</li>
+            <li>Classified sessions can never happen at home per DoDI 1035.01, so "fully remote" still means periodic travel to Boston or cleared customer/government facilities — and the fully-remote M&amp;S postings state no travel percentage at all, while the FDE spec runs 30–75%.</li>
+            <li>The market bear case is priced against him: ~40–125× estimated revenue multiple in a market Fortune flags as bubbly at 17–50×, with ~$178M of preferences ahead of post-Series-B equity — the upside component of the move could be worth nothing.</li>
+            <li>The translation moat is attacked from three sides — frontier labs, DARPA-funded open tooling, customers' own AI factories — and revenue concentrates in a handful of accounts, two of which (RTX, Bosch) are also investors.</li>
+            <li>A ~2.5-year-old, ~59-person shop with zero employee reviews, no posted salary bands, an FSO not yet hired, and an undisclosed board — he'd underwrite culture, comp, and security infrastructure largely on the company's own representations.</li>
+          </ul>
+        </div>
+      </div>
+      <details class="exp-full">
+        <summary>Full analysis</summary>
+        <div class="exp-analysis">
+          <p><strong>Code Metal is a career accelerant with one solvable failure mode, not a defense off-ramp.</strong> The company is not a consumer startup asking a cleared engineer to walk away from the mission space — it is a defense-tech unicorn ($125M Series B at $1.25B, Feb 2026, already claiming profitability) whose named customers are the U.S. Air Force, L3Harris, RTX, and Toshiba, with ~$15.4M in obligated USAF prime contracts on USAspending.gov, including the $12.15M WARMATRIX SBIR Phase III behind a system the USAF declared operational in March 2026. Pulled into USAF and L3Harris "programs of record" within a year, and now expanding into RF via the SPT acquisition (BAE/DARPA-pedigree founders), this is defense-career-deepening work, not a detour.</p>
+          <p><strong>The RTX bridge back is unusually explicit and dual-natured.</strong> RTX Ventures invested in the Series A, RTX participated in the Series B, and RTX is repeatedly named as a customer by the company, WIRED, and B Capital. For this candidate, that means his once-and-possibly-future employer has financial and program-level visibility into his new one — a warm, referenceable path back into RTX (or L3Harris, whose modernization work spans multiple business units) rather than a cold re-application. Few startup moves come with the incumbent prime literally on the cap table.</p>
+          <p><strong>Clearance mechanics are the crux, and remote status makes them unforgiving.</strong> The rules: his eligibility stays "active" only while sponsored in a position requiring classified access; on leaving it drops to "current," reciprocally usable for roughly 24 months before lapsing. NISPOM 32 CFR 117.10 bars Code Metal from "parking" him — a PCL request must tie to a classified contract requiring access, not a cache of cleared bodies. So the make-or-break question is whether Code Metal's FSO reads him on in DISS against a specific classified contract at hire. The infrastructure exists: Code Metal is hiring a fully-remote FSO chartered to "maintain the facility security clearance (FCL)," and its two fully-remote Modeling &amp; Simulation roles require an active Secret with TS/SCI strongly preferred — companies do not write that without cleared work to justify it. Note the corollary of DoDI 1035.01: classified sessions cannot happen in his Farmington home office; they require travel to accredited facilities (Boston hub, customer sites, government SCIFs). Some travel is therefore structural, not optional. One further wrinkle he should verify: Farmington is a corporate/enterprise-services campus, so his clearance may already be "current" rather than "active" — which would make Code Metal's read-on more valuable, not less.</p>
+          <p><strong>In 3–5 years this stint reads well under success and acceptably under failure.</strong> Success: early-ish engineer at a profitable defense unicorn with USAF program-of-record delivery and cutting-edge AI-verification work — a resume that outranks another half-decade of enterprise-services work at a prime. Failure (the bear case is real: a ~40–125× estimated revenue multiple in a market Fortune describes as bubbly at 17–50×, with frontier labs, DARPA's TRACTOR, and customers' in-house AI commoditizing translation): he returns as a cleared engineer with AI-modernization and USAF program experience into a seller's market. The equity may die behind ~$178M of liquidation preferences, but the resume does not. The only failure mode that genuinely damages defense continuity is letting the clearance lapse — remote, unclassified, and unnoticed past the ~24-month window, followed by a 2–5 month Secret (or 4–12+ month TS) re-establishment.</p>
+          <p><strong>The Connecticut safety net means re-entry without relocation, which changes the risk math for a father of two.</strong> Pratt &amp; Whitney's F135 modifications ($3.8B plus $369M) fund 138 engines built in East Hartford and Middletown over five years — roughly through 2030 (estimate) — with the IAM contract guaranteeing operations through 2029. Electric Boat plans ~2,250 Groton hires in 2026 with a 4,000–5,000-person Waterford engineering center; Sikorsky Stratford has Black Hawk and CH-53K production funded into 2027+; RTRC in East Hartford absorbs advanced software talent. ZipRecruiter shows 1,000+ cleared engineering openings in CT averaging ~$145K — above his likely current comp (Hartford-area RTX SWE median ~$112K; Glassdoor RTX Farmington senior ~$153K). If Code Metal fails in 2028, he re-enters locally.</p>
+          <p><strong>The honest caveat: staying at Farmington is not the safe branch it appears.</strong> His campus is a corporate/enterprise-services hub — digital transformation, payroll, procurement — not a program-engineering site; RTX HQ left for Arlington in 2022, and RTX's own locations page lists no Farmington site. Corporate shared-services functions are historically the first target of consolidation and cost-cutting (analyst judgment), and Pratt's ~1,500 CT cuts through 2023–24 reportedly concentrated in administrative roles (single low-authority source). The record $268B RTX backlog protects funded programs, not enterprise services. Both branches carry risk; only one carries upside.</p>
+        </div>
+        <div class="exp-questions">
+          <h6>Questions this lens says to ask</h6>
+          <ol>
+            <li>Will I be sponsored in DISS and read on to a specific classified contract from day one — and if so, which contract and at what level — or would I start in an unclassified capacity with my clearance in "current" status?</li>
+            <li>Does Code Metal currently hold a Facility Security Clearance, at what level, and has the FSO role (still posted as open) actually been filled — who manages personnel clearances today?</li>
+            <li>For a fully remote engineer in Connecticut, how often do classified sessions occur, and where — the Boston hub, customer sites, or government SCIFs?</li>
+            <li>The remote M&amp;S postings state no travel percentage while your Forward Deployed Engineer spec says 30–75% — will you commit to an expected travel percentage for my specific role in writing, and how has it actually run for current remote staff?</li>
+            <li>If my role remains unclassified for an extended period, what is the company's plan to keep my eligibility from lapsing past the ~24-month window under the NISPOM no-caching rule?</li>
+            <li>What are the equity terms — current 409A strike relative to the $1.25B preferred, vesting, and the total preference stack ahead of common — and is compensation geo-adjusted for a Connecticut-based remote employee?</li>
+            <li>How concentrated is revenue in the USAF/WARMATRIX contract and the L3Harris/RTX accounts, and what recompetes or option exercises land in the next 12 months?</li>
+            <li>Given RTX is both an investor and a customer, would I be staffed on RTX-facing work, and are there any conflict, non-compete, or IP provisions that would complicate a future return to RTX?</li>
+            <li>Ayon Basumallik (SVP Engineering &amp; Product, hired Dec 2024) no longer appears on the executive page — who would I actually report to in the engineering organization, and how is Modeling &amp; Simulation structured?</li>
+          </ol>
+        </div>
+      </details>
+    </div>
+
+    <!-- ENG CULTURE -->
+    <div class="expert">
+      <div class="exp-head">
+        <div class="exp-score" style="background: conic-gradient(var(--copper) 234deg, var(--line) 234deg);"><div class="in">6.5</div></div>
+        <div class="exp-id">
+          <div class="e-role">Engineering Culture &amp; Remote Day-to-Day Reality</div>
+          <h3>The Engineering-Culture Reviewer</h3>
+          <div class="e-cred">Persona: ex-defense-prime software directorate, then CTO at three venture startups (two exits)</div>
+        </div>
+      </div>
+      <div class="exp-verdict"><strong>Verdict:</strong> For a Connecticut father prioritizing stability, this is a technically elite but culturally unverifiable bet — worth taking only if he lands a genuinely low-travel role with remote status, travel percentage, and equity terms in writing, plus a self-imposed monthly in-person cadence.</div>
+      <div class="exp-cols">
+        <div class="exp-col for">
+          <h5>The Bull Case</h5>
+          <ul>
+            <li>The day-to-day craft is a categorical upgrade: compilers, formal methods, and LLM-driven translation targeting Rust, VHDL, CUDA, and MISRA C — with a verification system that refuses translations it cannot prove. RTX Farmington, a corporate/enterprise-services hub posting digital-transformation and procurement roles, offers nothing comparable.</li>
+            <li>Remote is real in the postings that matter to him: five fully-remote roles (incl. Principal Physics Programmer C++ and Senior/Principal M&amp;S Engineer) state no travel percentage at all, with a single national pay posture and no geo-adjustment language.</li>
+            <li>Family economics favor remote-from-CT strongly: 100% health-premium coverage, 5% 401(k) match, CT housing and childcare advantages preserved — and a rare Series-B company that claims profitability, a better income-reliability signal than typical defense-tech peers.</li>
+            <li>The clearance path exists: an FSO being hired, an FCL standing up, genuine USAF prime contracts — his clearance could plausibly be sponsored in DISS rather than decaying to "current."</li>
+            <li>The distance is workable by design: at ~1h50m–2.5h by car (or ~1h50m bus from Hartford), a deliberate monthly-ish onsite cadence — day trips or single overnights — is realistic without relocating.</li>
+          </ul>
+        </div>
+        <div class="exp-col against">
+          <h5>The Bear Case</h5>
+          <ul>
+            <li>He'd bet family stability on a total culture-data vacuum: zero reviews on Glassdoor, Indeed, or Blind, no levels.fyi entries, no posted salary ranges, and equity mentioned nowhere in the benefits blocks.</li>
+            <li>He'd be 100 miles from HQ during a ~35–40% headcount expansion and the SPT integration — alliance-building over video while new hires cluster at the hubs, with Built In ("OnSite Workspace") and Clutch ("primarily on-site") directly contradicting the Ashby remote tags.</li>
+            <li>Travel variance is enormous and role-determined: the FDE spec is 30–75% travel — between Palantir's ~25% norm and Anduril's up-to-80% — and at that level the family research says more nights away than any commute would impose.</li>
+            <li>The engineering org is in flux: SVP of Engineering &amp; Product Ayon Basumallik has vanished from the exec page while LinkedIn still shows him employed — an unresolved ambiguity about who runs engineering — just as Salesforce-pedigree operators arrive to install enterprise process.</li>
+            <li>He trades a documented 4.0/5 WLB rhythm with 9/80 Fridays for startup demo crunches around live USAF milestones and (estimate — no employee data exists) informal on-call expectations typical of a small shop with programs of record.</li>
+          </ul>
+        </div>
+      </div>
+      <details class="exp-full">
+        <summary>Full analysis · remote week-in-the-life, contrasted</summary>
+        <div class="exp-analysis">
+          <p><strong>The technical work clears the elite bar comfortably, and the gap versus his current desk is wider than it looks.</strong> Code Metal's product is verifiable AI code translation — Python/Julia/MATLAB/C++ into Rust, VHDL, CUDA, and MISRA C — built on a neuro-symbolic approach that generates test harnesses at each translation step and, per the CEO's WIRED interview, refuses to emit a translation it cannot prove. The open engineering roles (Compiler &amp; AI Tooling; Formal Methods; Hardware Accelerators; eight Modeling &amp; Simulation positions) sit at the compiler/formal-methods/LLM intersection, with a Chief Scientist carrying 5,000+ citations. Critically, his current site is not a fair fight: Farmington is an RTX enterprise-services hub — the Workday postings there are digital transformation, payroll, and procurement — not a program-engineering campus. The nearest RTX craft comparison is East Hartford's RTRC, not his building.</p>
+          <p><strong>The week-in-the-life trade is rhythm-for-intensity, and he should price it honestly.</strong> Today: a suburban campus, a 9/80 schedule with alternating Fridays off that Glassdoor reviews call a signature retention benefit, and 4.0/5 work-life-balance ratings. At Code Metal, remote from his Farmington-area home: video-first collaboration with hubs in Boston and San Francisco, and delivery pressure tied to live USAF programs — the $12.15M WARMATRIX Phase III runs through August 31, 2026, and the Air Force declared the system operational at its March 2026 GE 26 wargame, so it is a reasonable estimate that demo and delivery crunches cluster around such milestones. Whether on-call is formal or informal is unknowable from outside — zero employee reviews exist — but informal weekend-adjacent availability is the honest estimate for a ~60-person shop with programs of record. Uncapped vacation replaces the guaranteed 9/80 Friday; that is a downgrade in enforceability even if an upgrade on paper.</p>
+          <p><strong>The remote-specific risk is being far from the center of gravity during hypergrowth.</strong> The 22 open roles represent roughly 35–40% expansion on a ~59-person base (an aggregator-derived estimate), and the June 25, 2026 SPT acquisition bolts a New Hampshire RF team onto the org under its own leaders. New alliances, informal influence, and reorg survival will be negotiated in person at the hubs while he joins over video. The signals also conflict: Ashby metadata marks five roles fully remote and says "global team of exceptional builders," but Built In lists "OnSite Workspace — employees work from physical offices" and Clutch describes the company as operating primarily on-site. Add the Basumallik ambiguity — the SVP of Engineering &amp; Product hired from Lightmatter in December 2024 is absent from the current executive page though LinkedIn still shows him there — and he cannot currently name who runs engineering. That is a resolvable, but mandatory, pre-offer question.</p>
+          <p><strong>Travel variance is role-determined, and role selection is the whole family-impact story.</strong> The fully remote Modeling &amp; Simulation postings state no travel percentage at all; the Forward Deployed Engineer specifies 30–75%, sitting between Palantir's ~25% onsite norm and Anduril's up-to-80% deployments. The research in the evidence base cuts cleanly: episodic travel of a few days a month costs less family time than a chronic long commute, but 30–75% travel means more nights away from two young children than any commute imposes. At ~111 miles and 1h50m–2.5h by car (rail is not viable at 3.5–4 hours with a transfer), a self-directed monthly hub visit is a day trip; anything multi-day means nights away. Even modest Boston days trigger an MA nonresident filing, with CT crediting the tax — an annoyance, not a cost.</p>
+          <p><strong>Enterprise process is arriving, which cuts both ways for a remote engineer.</strong> The founders are Lincoln Lab researchers; the new President/COO is Tableau's former CEO after 19 years at Salesforce, alongside an ex-Ironclad/SalesforceIQ COO. Expect planning cadences, commercial roadmap discipline, and go-to-market gravity to reshape the research culture within his first year — good for the income reliability he prizes, bad in that a remote engineer has the least visibility into, and influence over, that reshaping. And with no salary ranges posted and equity absent from every benefits block, any equity offered prices off a $1.25B valuation reached via a 5× step-up in ~99 days, behind ~$178M in preferences — treat it as a lottery ticket, not income.</p>
+          <p><strong>The practical playbook makes this workable.</strong> Take only a role whose posting states no travel, and get remote status and a travel cap written into the offer. Negotiate a funded two-to-four-week onsite onboarding block (my recommendation, not a company policy — none is documented), then hold a deliberate cadence: one hub day trip or overnight per month, plus presence at every offsite and demo milestone. Insist on clearance sponsorship through the incoming FSO on a classified-contract-tied position, or plan around the 24-month "current" window. Resolve the Basumallik question and get a named manager before signing.</p>
+        </div>
+        <div class="exp-questions">
+          <h6>Questions this lens says to ask</h6>
+          <ol>
+            <li>What is the actual expected travel percentage for this specific role over the first twelve months, and will you put that number — and my fully-remote status — in the offer letter rather than the posting boilerplate?</li>
+            <li>Built In describes Code Metal as an on-site workplace while your Ashby postings tag roles fully remote — how many engineers are fully remote today, where do they live, and has anyone remote been promoted or given team leadership?</li>
+            <li>Who does engineering report to right now — is Ayon Basumallik still SVP of Engineering &amp; Product, who would be my direct manager, and how do you expect reporting lines to change as the 22 open roles and the SPT/Advanced RF Group land?</li>
+            <li>Does this offer include equity? If so, what is the strike price relative to the $1.25B preferred, what does the preference stack look like ahead of common, and what refresh policy exists?</li>
+            <li>Your postings reference a "salary range" that is never stated — what is the band for this role, and is pay geo-adjusted for a Connecticut address or set on a single national band?</li>
+            <li>Will Code Metal sponsor my clearance in DISS through your incoming FSO on a position tied to a classified contract — and which of my potential assignments would require days at a cleared facility?</li>
+            <li>What did the weeks around the March 2026 GE 26 wargame and the WARMATRIX Phase III deliveries actually look like for the engineering team — hours, weekend work, and who was on call?</li>
+            <li>What does onboarding look like for a remote hire — is there a funded multi-week onsite block in Boston, and what recurring in-person cadence (offsites, demo days) do you expect remote engineers to attend?</li>
+            <li>With headcount growing ~35–40% and Salesforce-veteran operators now running the company, what parts of the current engineering culture — research autonomy, meeting load, planning process — do you expect to change in the next year?</li>
+          </ol>
+        </div>
+      </details>
+    </div>
+
+    <!-- FAMILY FINANCE -->
+    <div class="expert">
+      <div class="exp-head">
+        <div class="exp-score" style="background: conic-gradient(var(--copper) 216deg, var(--line) 216deg);"><div class="in">6</div></div>
+        <div class="exp-id">
+          <div class="e-role">Family Finances &amp; Household Risk</div>
+          <h3>The Family-Finance Advisor</h3>
+          <div class="e-cred">Persona: CFP® advising defense-industry and cleared-professional households in Greater Boston</div>
+        </div>
+      </div>
+      <div class="exp-verdict"><strong>Verdict:</strong> Favorable only as a contractually low-travel (≤25%), clearance-sponsored role paying an estimated 20–25% cash premium over his current RTX W-2 with equity valued at zero; absent any of those in writing, staying at RTX Farmington is the better family-finance decision.</div>
+      <div class="exp-cols">
+        <div class="exp-col for">
+          <h5>The Bull Case</h5>
+          <ul>
+            <li>Geographic arbitrage: no geo-adjustment language and a single national posture, so a Boston-band salary lands against Farmington costs — $579.5K median housing vs. Greater Boston's $1.03M and childcare $5,000–8,700/yr cheaper per child (an estimated $10–17K/yr for two kids in care).</li>
+            <li>Income reliability is unusually good for a Series B: claimed profitability, four verifiable USAF prime contracts, claimed programs of record, $125M just raised, and an active 22-role hiring push — this is not a burn-rate lottery ticket.</li>
+            <li>The downside is capped by a deep Connecticut re-entry market: Electric Boat, Sikorsky, Pratt's F135 work to ~2030, and 1,000+ cleared CT openings averaging ~$145–148K — above his likely current base.</li>
+            <li>Benefits partially offset what he gives up: 100% employer-paid family health premiums (est. $5–9K/yr saved), 5% 401(k) match, uncapped PTO, and remote work that eliminates the daily commute entirely.</li>
+            <li>Clearance continuity is plausible rather than lost: "current" for ~24 months after leaving RTX, and Code Metal is standing up an FCL with an FSO hire — it can likely sponsor him in DISS if his role ties to a classified contract.</li>
+          </ul>
+        </div>
+        <div class="exp-col against">
+          <h5>The Bear Case</h5>
+          <ul>
+            <li>Total comp is a black box: zero posted ranges, no levels.fyi or H1B data, "upper end of the salary range" rhetoric with no range stated — he negotiates blind while Code Metal knows exactly what Hartford-market engineers cost (~$112–153K).</li>
+            <li>Equity must be carried at $0: options struck off a 409A anchored to the $1.25B preferred (a 5× step-up in ~99 days), behind ~$178M of preferences, at an implied ~40–125× revenue multiple in a documented funding bubble.</li>
+            <li>He surrenders a quantifiable benefits stack: RTX's 4% match plus 3–7% age-based contribution (7–11% of pay — est. $10–16K/yr) vs. a 5% match, plus ESPP, tuition reimbursement, and the 9/80 schedule.</li>
+            <li>Travel scope creep is the biggest family-stability threat: the FDE spec is 30–75% travel — worse for young children than any commute per the research — and even the fully-remote postings state no travel percentage at all, which is an unbounded blank, not a zero.</li>
+            <li>Concentration and commoditization sit under the paycheck: ~6 accounts, two investor-customers, WARMATRIX Phase III ending August 2026, frontier labs and free DARPA tooling attacking the translation layer — and zero employee reviews anywhere to validate the culture.</li>
+          </ul>
+        </div>
+      </div>
+      <details class="exp-full">
+        <summary>Full analysis</summary>
+        <div class="exp-analysis">
+          <p><strong>The pay bar is his actual W-2, not a fantasy Boston number.</strong> Hartford-area RTX software engineers show a levels.fyi median of ~$112K ($82K P1 to $139K P4); Glassdoor pegs RTX Farmington at ~$120K for SWE and ~$153K for senior SWE, and company-wide Raytheon P3/P4 medians run ~$133K/$170K — nearly all base, negligible stock. His real number sits somewhere in that $110–155K band, and it is the only anchor that matters. Code Metal posts no ranges at all: the Ashby API confirms compensation display is disabled on all 22 postings, and the only observed range (a Finance Manager posting at $120–180K) plus the absence of any geo-adjustment language suggest one national band priced off Boston/SF. That cuts his way — Boston-band pay against Farmington costs is pure arbitrage — but opacity means he must set the floor himself. My planning rule: do not move for less than an estimated 20–25% cash premium over the current W-2, because the next two paragraphs are all headwinds.</p>
+          <p><strong>The benefits swap is a real, quantifiable pay cut.</strong> RTX provides a 401(k) match up to 4% plus an age-based 3–7% company contribution — 7–11% of pay in employer retirement money, an estimated $10–16K/yr at a ~$145K base — plus ESPP, the Employee Scholar tuition program, and the 9/80 schedule employees repeatedly cite as a retention benefit. Code Metal offers a 5% match, 100%-paid medical/dental/vision premiums (an estimated $5–9K/yr saved versus typical family cost-share), and uncapped PTO. Netting these, I estimate a $5–12K/yr headwind before valuing the alternating Fridays off. The cash premium exists to absorb exactly this.</p>
+          <p><strong>Equity gets carried at $0 in this family's plan.</strong> New-hire options will be struck off a 409A anchored to the $1.25B Series B preferred price — set 99 days after a $250M Series A — with ~$178M of liquidation preferences ahead of common, at an implied ~40–125× revenue multiple against Fortune's 17–50× bubble benchmark. That is not a prediction of worthlessness; it is a budgeting discipline. No mortgage, childcare, or college assumption may lean on it. Any payout is a windfall.</p>
+          <p><strong>Staying in Farmington locks in the household cost structure, and taxes are a rounding error.</strong> No relocation preserves $579.5K-median housing versus Greater Boston's $1.03M and CT childcare that runs $5,000–8,700/yr cheaper per child — an estimated $10–17K/yr for two kids in care. Massachusetts taxes only days physically worked in MA (no permanent convenience rule); even a few Boston hub days trigger a Form 1-NR/PY filing at MA's very low threshold, with CT's Schedule 2 credit preventing double taxation. CT's graduated schedule runs slightly below MA's flat 5% until roughly $300K MFJ. Budget for a slightly costlier tax return, not a tax hit — and get hub-day travel reimbursement in writing.</p>
+          <p><strong>Travel percentage — not the remote label — is the swing variable for this family.</strong> The research is symmetric: long paternal commutes correlate with children's social-emotional problems, and frequent travel predicts work-family conflict and worse young-child behavior during absences. Remote-from-Farmington with episodic travel of a few days per month should beat his current arrangement on daily presence. But Code Metal's Forward Deployed Engineer role specifies 30–75% travel — at that level nights away exceed what any commute imposes — and its fully-remote engineering postings state no travel figure at all. An unstated percentage is a blank check. The offer letter needs a cap: estimated ≤25%, roughly 2–4 nights per month.</p>
+          <p><strong>Plan the exit before the entrance.</strong> Code Metal's profitability claim is self-reported; revenue concentrates in a half-dozen accounts, two of which (RTX, Bosch) are investors; the WARMATRIX Phase III runs through August 2026; and frontier labs plus DARPA-funded tooling are commoditizing translation. If it stumbles, his re-entry market is strong — Electric Boat, Sikorsky, Pratt, and 1,000+ cleared CT openings averaging ~$145–148K — and his clearance stays "current" for ~24 months, ideally kept active via Code Metal's FCL and new FSO. Before resigning: bind portable own-occupation LTD and 20-year term life while employed and insurable (standard planner practice — startup group coverage is thin and non-portable), and hold an estimated 6–9 months of expenses in cash.</p>
+          <p><strong>The decision reduces to written conditions.</strong> IF base clears ~20–25% over his W-2 (estimate), AND travel is capped ≤25% in the offer, AND dependent health coverage is confirmed in plan documents, AND the clearance is sponsored or consciously parked with a 24-month plan, AND LTD/life/cash reserves are in place — take it, with equity as lottery upside. IF the role drifts toward 30–75% FDE travel, OR comp merely matches his W-2 with equity as the makeup, OR they won't commit terms to paper — stay at RTX, whose record $268B backlog and absence of CT WARN filings already deliver what this household prizes most: stability.</p>
+        </div>
+        <div class="exp-questions">
+          <h6>Questions this lens says to ask</h6>
+          <ol>
+            <li>What is the actual salary band for this role and level, in writing — and is pay one national band or geo-adjusted for a Connecticut address?</li>
+            <li>What is the contractual travel expectation for this specific role — typical and maximum nights away per month — and will you put a cap (e.g., 25%) in the offer letter?</li>
+            <li>Will Code Metal sponsor my clearance under its FCL in a position tied to a classified contract so it stays active, or will it drop to "current"? Is the FSO hired, and when will the facility clearance be fully in place?</li>
+            <li>What are the full equity terms: strike price and latest 409A, size of the preference stack ahead of common (~$178M raised — confirm), post-termination exercise window, and any history of secondaries or refresh grants?</li>
+            <li>What exactly does "100% premium coverage" mean for dependents — medical, dental, and vision for a family of four — and what are the deductibles, out-of-pocket maximums, and any employer-paid life/LTD?</li>
+            <li>Is the 5% 401(k) match immediate and fully vested, and does the plan allow after-tax contributions with in-plan Roth conversion?</li>
+            <li>What share of current revenue comes from the top three customers (USAF, L3Harris, RTX), and what replaces the WARMATRIX Phase III contract when it ends in August 2026?</li>
+            <li>For remote Connecticut employees, how many Boston hub days are expected per quarter, and does the company pay travel, lodging, and meals for those days?</li>
+            <li>"Uncapped vacation" in practice: what did the median engineer actually take last year, and is there a severance policy or notice norm if a program or the company contracts?</li>
+          </ol>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMPARISON ================= -->
+<section id="compare">
+  <div class="wrap">
+    <div class="sec-label">07 · Head to Head</div>
+    <h2 class="sec-title">Raytheon vs. Code Metal, dimension by dimension</h2>
+    <table class="cmp-table">
+      <thead>
+        <tr><th style="width:15%">Dimension</th><th style="width:33%">Raytheon (RTX)</th><th style="width:33%">Code Metal</th><th>Edge</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="dim">Job security<br><small style="color:var(--ink-faint);font-weight:400">2–4 yr horizon</small></td>
+          <td>Record $268B RTX backlog, $50B Patriot umbrella, no RTX-entity CT WARN filings 2025–26; caveat: Farmington is a corporate/enterprise-services campus — more cost-cut-exposed than funded programs (RTX trimmed some CT corporate roles in 2025)</td>
+          <td>Claims profitability + $125M fresh capital (est. 4+ yrs runway), but revenue concentrated in ~6 accounts; largest verified contract ends Aug 2026; bubble-priced sector</td>
+          <td><span class="edge rtx">RAYTHEON</span></td>
+        </tr>
+        <tr>
+          <td class="dim">Cash compensation</td>
+          <td>$135K–$192K senior band, nearly all reliable base; ~$154K typical Boston-area senior base</td>
+          <td>Completely opaque — zero posted ranges, no levels.fyi/H1B data; "upper end of the salary range" claim only; benchmark suggests ~$180–220K cash possible (estimate)</td>
+          <td><span class="edge even">EVEN — TBD</span></td>
+        </tr>
+        <tr>
+          <td class="dim">Equity upside</td>
+          <td>Negligible (near-zero stock component)</td>
+          <td>Only source of upside, but struck post-$1.25B at ~40–125× revenue, behind ~$178M preferences; base case ~$700K–1.7M gross over 4–6 yrs (0.05–0.10% grant), downside $0</td>
+          <td><span class="edge cm">CODE METAL</span></td>
+        </tr>
+        <tr>
+          <td class="dim">Healthcare &amp; retirement</td>
+          <td>401(k) 4% match + 3–7% age-based contribution (7–11% employer total), mega-backdoor Roth, ESPP, unlimited tuition reimbursement</td>
+          <td>100% family health premiums (~$8–15K/yr value), 5% 401(k) match, uncapped PTO, relocation aid; life/LTD depth unverified</td>
+          <td><span class="edge rtx">RAYTHEON</span></td>
+        </tr>
+        <tr>
+          <td class="dim">Work-life balance</td>
+          <td>9/80 schedule (every other Friday off), 4.0/5 WLB across thousands of reviews, predictable badge-out</td>
+          <td>Unknown — zero employee reviews anywhere; post-Series-B growth whiplash, demo-driven crunch likely, "uncapped vacation" often under-used; travel percentage is the swing variable (remote M&amp;S roles state none; field roles run 30–75%)</td>
+          <td><span class="edge rtx">RAYTHEON</span></td>
+        </tr>
+        <tr>
+          <td class="dim">Career growth &amp; technical work</td>
+          <td>CDRL/change-board rhythms, slow toolchains, incremental scope growth</td>
+          <td>Elite compilers/formal-methods/LLM work (Rust, VHDL, CUDA, MISRA C), whole-subsystem ownership, direct USAF/prime exposure — skills primes are actively chasing</td>
+          <td><span class="edge cm">CODE METAL</span></td>
+        </tr>
+        <tr>
+          <td class="dim">Security clearance</td>
+          <td>Active clearance, continuously sponsored</td>
+          <td>Likely transferable — USAF prime contracts + FSO hire — but drops to "current" (24-month window) and must be picked up in DISS; goes stale on commercial work</td>
+          <td><span class="edge rtx">RAYTHEON</span></td>
+        </tr>
+        <tr>
+          <td class="dim">Commute / location<br><small style="color:var(--ink-faint);font-weight:400">from Farmington, CT</small></td>
+          <td>Daily commute to the Farmington campus; family, house, schools already settled in CT</td>
+          <td>Fully remote from home (5 of 22 roles, incl. two cleared M&amp;S engineering roles); Boston is an occasional ~1h50–2.5h trip (drive or Peter Pan bus; no direct train); no relocation, zero daily commute — <em>if</em> the role's travel stays low</td>
+          <td><span class="edge cm">CODE METAL</span></td>
+        </tr>
+        <tr>
+          <td class="dim">Mission &amp; interest</td>
+          <td>Established programs (Patriot, LTAMDS, SHIELD) — important but process-bound</td>
+          <td>Operational impact already shipped (WarMatrix live at GE 26); verification-first AI for safety-critical code is a genuinely hard, novel problem</td>
+          <td><span class="edge cm">CODE METAL</span></td>
+        </tr>
+        <tr>
+          <td class="dim">Exit options if it fails</td>
+          <td>N/A — the incumbent safe harbor</td>
+          <td>Strong boomerang: RTX is investor + customer; defense hiring doesn't stigmatize startup stints; the skill set is what primes' internal AI efforts hire for</td>
+          <td><span class="edge cm">CODE METAL</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="score-tally">TALLY — Raytheon 4 · Code Metal 5 · Even 1. The split is the story: <b>stability, benefits, and predictability vs. growth, mission, remote flexibility, and technical upside.</b> The tiebreakers are the cash number Code Metal won't publish — and the travel percentage they haven't stated.</p>
+  </div>
+</section>
+
+<!-- ================= CONNECTICUT ================= -->
+<section id="connecticut">
+  <div class="wrap">
+    <div class="sec-label">08 · The Connecticut Reality</div>
+    <h2 class="sec-title">Remote from Farmington: what actually changes</h2>
+    <p class="lede">He lives in Connecticut and works at RTX's Farmington campus (the former United Technologies HQ — today an RTX corporate/enterprise-services hub, not a program-engineering site). A daily Farmington→Boston commute (~111 miles) is a non-starter, so the real deal on the table is <strong>remote-from-CT with travel</strong>. That reshapes four parts of this decision.</p>
+
+    <div class="fact-grid">
+      <div class="fact"><div class="f-lbl">① The role determines everything</div><div class="f-val">5 of Code Metal's 22 openings are fully remote — including <strong>Principal Physics Programmer (C++)</strong> and <strong>Senior/Principal Model &amp; Simulation Engineer</strong>, both requiring an active Secret clearance (TS/SCI strongly preferred), both plausibly adjacent to the USAF WARMATRIX wargaming work, and neither stating a travel percentage. The <strong>Forward Deployed Engineer</strong> role, by contrast, specifies <strong>30–75% travel</strong> (between Palantir's ~25% FDE norm and Anduril's up-to-75–80% deployments). Same company, radically different family math — get the travel number in writing.</div></div>
+      <div class="fact"><div class="f-lbl">② Remote + clearance is workable, with a catch</div><div class="f-val">Classified work can't be done at home (DoDI 1035.01) — cleared "remote" in practice means <em>conditional remote</em>: unclassified work from home, classified sessions at cleared facilities. And NISPOM (32 CFR 117.10) bars companies from "parking" clearances: to keep his clearance <strong>active</strong>, Code Metal's FSO must sponsor him in DISS on a position tied to a classified contract. A purely-unclassified remote seat starts the 24-month "current" clock. The remote M&amp;S roles requiring Secret suggest genuine cleared-contract seats — verify his specific read-on before resigning.</div></div>
+      <div class="fact"><div class="f-lbl">③ The money quietly improves</div><div class="f-val">Code Metal's postings show no geo-adjustment language ("we strive to be at the upper end of the salary range," applied nationally) — so a remote hire may capture Boston-band pay against a Farmington cost base: median single-family home <strong>$579.5K vs Greater Boston's $1.03M</strong>, infant childcare <strong>$5–8.7K/yr cheaper per child</strong>. Hartford-area RTX comp benchmarks are also lower than Boston's (levels.fyi local median ~$112K; Glassdoor RTX Farmington ~$120–153K), so the cash bar is anchored to his actual W-2, not Boston bands. Taxes ≈ wash: CT effective rates run slightly under MA's flat 5% at this income; occasional Boston days just add an MA nonresident filing with an offsetting CT credit.</div></div>
+      <div class="fact"><div class="f-lbl">④ Family time: travel vs. commute</div><div class="f-val">Peer-reviewed research cuts both ways: fathers' long daily commutes correlate with children's social-emotional problems (fatigue-driven parenting effects), while frequent multi-day travel predicts work-family conflict and is hardest on young children. Rule of thumb from the evidence: <strong>a few travel days a month beats a chronic commute; 30–75% travel is worse than any commute.</strong> Logistics: Boston day trips are feasible (~1h50m drive or Peter Pan bus from Hartford; no direct train — rail is 3.5–4h with a transfer); multi-day on-sites mean full nights away.</div></div>
+      <div class="fact"><div class="f-lbl">⑤ The CT safety net (if it fails)</div><div class="f-val">Re-entry without relocation is strong: Pratt &amp; Whitney (~11,000 CT employees; $3.8B + $369M F135 contracts locking East Hartford/Middletown work through ~2030; operations guaranteed through 2029), Collins Aerospace Windsor Locks (~4,100), RTX Technology Research Center (East Hartford), Electric Boat (2,250 Groton hires planned for 2026 + a 4,000–5,000-person Waterford engineering center), Sikorsky Stratford (Black Hawk/CH-53K funded into 2027+), and 1,000+ cleared CT engineering openings averaging ~$145K.</div></div>
+      <div class="fact"><div class="f-lbl">⑥ One caveat about staying</div><div class="f-val">Farmington is an RTX <em>corporate</em> campus (enterprise services, digital, procurement — RTX filed to fence and gate it in Sept 2025). Corporate functions are historically more exposed in cost-cutting than funded programs — RTX cut an undisclosed number of CT corporate roles in 2025 (its formal WARN notices hit Iowa and California). "Staying is safe" is still broadly true (record backlog, no CT WARN filings), but it's not a pension-grade guarantee either.</div></div>
+    </div>
+
+    <div class="callout">
+      <div class="co-label">Net Effect On The Verdict</div>
+      <p>The Connecticut reality <strong>strengthens the case for going</strong> — a fully-remote cleared seat eliminates the commute, keeps the family rooted, and likely arbitrages Boston pay against CT costs — <strong>but concentrates all of that upside in one negotiable number: the travel percentage.</strong> A remote Modeling &amp; Simulation seat at ≤2–4 travel days/month is a lifestyle upgrade over any office job. A 30–75%-travel field role is a lifestyle downgrade dressed in a "remote" label. The verdict is Conditional Yes (6.4/10), with travel terms on the sign-only-if list.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RISKS ================= -->
+<section id="risks">
+  <div class="wrap">
+    <div class="sec-label">09 · Risk Register</div>
+    <h2 class="sec-title">Eight risks, ranked — each with a mitigation</h2>
+
+    <div class="risk">
+      <span class="sev high">High</span>
+      <div>
+        <h4>Defense-tech bubble deflation</h4>
+        <p>Fortune documents record $19.8B of Q1 2026 defense-tech VC funding, 17–50× revenue multiples, and insider warnings that "the music's going to stop." Code Metal's $1.25B on $10–30M revenue implies ~40–125× — at or above bubble range. A down round or flat Series C would freeze the 409A and hit morale/hiring even if the business performs.</p>
+        <div class="mit"><b>Mitigation</b>Underwrite the move on cash alone; require base ≥ current RTX total comp; hold a 9–12 month emergency fund. A correction is survivable here because Code Metal claims profitability and holds production contracts — unlike burn-fueled peers.</div>
+      </div>
+    </div>
+    <div class="risk">
+      <span class="sev high">High</span>
+      <div>
+        <h4>Post-$1.25B equity entry point</h4>
+        <p>Options strike off a 409A anchored to a 5× markup captured in ~99 days, behind ~$178M of liquidation preferences. Even strong execution (revenue tripling) with multiple compression could leave a July 2026 hire's equity worth nothing for years; a disciplined prime acquisition at ≤$1B zeroes post-B common.</p>
+        <div class="mit"><b>Mitigation</b>Assign equity a planning value of $0. Negotiate grant size in fully diluted % (not share count), early exercise with 83(b) or a 7–10 year post-termination window, refresh policy, and confirm the preference structure (1× non-participating).</div>
+      </div>
+    </div>
+    <div class="risk">
+      <span class="sev medium">Medium</span>
+      <div>
+        <h4>Commoditization of the translation layer</h4>
+        <p>Anthropic's COBOL push erased $31B of IBM market cap in a day; DARPA funds free C-to-Rust tooling (TRACTOR, c2rust); the Pentagon put eight big-tech AI stacks on classified networks; and Code Metal's own customers (USAF DAFBOT, Lockheed's 8,000-engineer AI Factory) are building in-house. The durable moat is verification + cleared relationships, not translation.</p>
+        <div class="mit"><b>Mitigation</b>Probe how much revenue is verification/hardware-target work vs. raw translation. Either way, the skills acquired (formal methods, Rust/MISRA, edge targets) remain marketable to primes — capping personal downside.</div>
+      </div>
+    </div>
+    <div class="risk">
+      <span class="sev medium">Medium</span>
+      <div>
+        <h4>Revenue concentration &amp; near-term recompete</h4>
+        <p>~6 named accounts; two (RTX, Bosch) are also investors — strategic revenue that later investors discount. The largest verified contract ($12.15M WARMATRIX Phase III) has a period of performance ending <strong>August 31, 2026</strong> — six weeks out.</p>
+        <div class="mit"><b>Mitigation</b>Ask directly: WARMATRIX follow-on status, 2026 contracted backlog, revenue mix by customer, investor-affiliated fraction. A signed Phase III extension or program-of-record transition materially de-risks.</div>
+      </div>
+    </div>
+    <div class="risk">
+      <span class="sev medium">Medium</span>
+      <div>
+        <h4>Culture and comp are unverifiable</h4>
+        <p>Zero Glassdoor/Indeed/Blind reviews, no levels.fyi or H1B data, no posted salary ranges, an undisclosed board, and one ambiguous leadership signal (SVP Eng &amp; Product absent from the exec page). "Uncapped vacation" and "flexible hybrid" are untested claims for a parent of two.</p>
+        <div class="mit"><b>Mitigation</b>Back-channel 2–3 current engineers before signing; get written severance (3+ months + COBRA), written hybrid/in-office expectations, and on-call/travel norms; ask point-blank who runs engineering — and to meet them.</div>
+      </div>
+    </div>
+    <div class="risk">
+      <span class="sev medium">Medium</span>
+      <div>
+        <h4>Clearance lapse — sharpened by remote work</h4>
+        <p>On leaving RTX, the clearance drops from "active" to "current" (24-month window). Remote makes this subtler: NISPOM (32 CFR 117.10) bars "parking" clearances, so staying <em>active</em> requires DISS sponsorship on a position tied to a classified contract — even if daily work is unclassified from home, with classified sessions at cleared facilities (DoDI 1035.01). A purely-unclassified remote seat (or commercial automotive/semiconductor work) lets the clearance go stale — re-establishing Secret takes 2–5 months, TS 4–12+. Code Metal's FSO role is itself still an open req.</p>
+        <div class="mit"><b>Mitigation</b>Do not resign until Code Metal confirms in writing that the specific role sits on a cleared contract with a DISS read-on, and clarifies where/how often classified sessions occur. The remote M&amp;S roles requiring active Secret are a good sign — verify his seat is one of them.</div>
+      </div>
+    </div>
+    <div class="risk">
+      <span class="sev low">Low</span>
+      <div>
+        <h4>Post-Series-B organizational turbulence</h4>
+        <p>22 open roles on ~59 heads (~35–40% expansion), a brand-new Advanced RF Group being integrated from the SPT acquisition, and an ex-Tableau/Salesforce COO installing enterprise process — at least one reorg and process re-baseline within 12–18 months is near-certain.</p>
+        <div class="mit"><b>Mitigation</b>Normal Series-B physics, not dysfunction. Negotiate role scope and reporting line in the offer; confirm who the manager will be after the current hiring wave lands.</div>
+      </div>
+    </div>
+    <div class="risk">
+      <span class="sev low">Low</span>
+      <div>
+        <h4>RTX entanglement on exit</h4>
+        <p>RTX is simultaneously his employer's parent, a Code Metal investor, and a Code Metal customer — any hint of proprietary-information transfer could poison both the new role and the boomerang option.</p>
+        <div class="mit"><b>Mitigation</b>Exit cleanly: review IP/conflict agreements, take nothing proprietary, give professional notice, disclose the move accurately.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DECISION ================= -->
+<section id="decision">
+  <div class="wrap">
+    <div class="sec-label">10 · The Decision Framework</div>
+    <h2 class="sec-title">A clean IF / THEN for a father of two</h2>
+
+    <div class="decision">
+      <h3>The panel's decision rule</h3>
+      <div class="dec-row">
+        <div class="dec-tag take">TAKE IT</div>
+        <p><strong>IF the written offer hits ALL of:</strong> (1) base salary ~20–25% (estimate) above his actual RTX total comp — his W-2 (somewhere in the ~$110–155K Farmington/Hartford band) <em>plus</em> the ~$10–16K/yr of RTX employer retirement money that Code Metal's 5% match doesn't fully replace; (2) a travel cap of ≤25% — roughly 2–4 nights/month — stated in the offer letter, in a role whose posting lists no travel percentage (the M&amp;S/remote engineering track, not FDE); (3) clearance sponsorship confirmed: a DISS read-on tied to a specific classified contract at hire; (4) a severance clause in writing (target ~3 months — no policy is documented at a company with zero employee reviews); (5) hedges bound before resigning: portable own-occupation disability and 20-year term life placed while insurable, plus 6–9 months of expenses in cash; and (6) equity carried at $0 in every household budget line — any payout behind the ~$178M preference stack is a windfall, not income.</p>
+      </div>
+      <div class="dec-row">
+        <div class="dec-tag neg">NEGOTIATE</div>
+        <p><strong>IF the offer is real but incomplete:</strong> cash premium lands in the ~10–20% range, travel or remote status is promised verbally but absent from the letter, or clearance sponsorship is "planned" rather than tied to a named classified contract. Then negotiate — in writing — the travel cap, the DISS read-on (or an explicit 24-month "current"-status plan with a re-entry date), severance, hub-day travel reimbursement, a funded 2–4 week onsite onboarding block, and a named engineering manager (resolving the Basumallik ambiguity). Code Metal posts no salary ranges anywhere, so he must set the floor himself — and be willing to walk.</p>
+      </div>
+      <div class="dec-row">
+        <div class="dec-tag decline">DECLINE</div>
+        <p><strong>IF ANY of:</strong> the role is, or drifts toward, the Forward Deployed Engineer profile with 30–75% travel — at that level nights away from two young kids exceed what any commute imposes; comp merely matches his current W-2 with equity offered as the makeup; the company won't commit remote status, travel cap, clearance sponsorship, or severance to paper; or the household can't first fund the 6–9 month reserve and bind LTD/life coverage. In those cases, stay at RTX Farmington and revisit in 12–18 months — the WARMATRIX follow-on (Phase III ends August 31, 2026) and a first equity repricing event will have shown their hands by then.</p>
+      </div>
+    </div>
+
+    <h2 class="sec-title" style="margin-top:56px">The negotiation checklist</h2>
+    <div class="check-grid">
+      <div class="check" data-n="01"><strong>Base ~20–25% above his actual W-2</strong>Cash must replace cash <em>and</em> the forfeited benefits: equity plans at $0, and RTX's retirement stack (7–11% employer contribution vs. 5% match) plus ESPP/tuition is an est. $10–16K/yr headwind the premium must absorb.</div>
+      <div class="check" data-n="02"><strong>Sign-on bonus $25–40K</strong>Covers the 401(k) delta, unvested RTX balances, and first-year benefit gaps.</div>
+      <div class="check" data-n="03"><strong>Clearance sponsorship in the offer letter</strong>Confirmation the role sits on a cleared contract and the FSO (or interim security officer) picks up the clearance in DISS before it drops from active to current.</div>
+      <div class="check" data-n="04"><strong>Full equity terms in writing</strong>Fully diluted %, total share count, current 409A strike, vesting, refresh policy, early-exercise/83(b) or 7–10-yr post-termination window, and the preference structure (~$178M stack — confirm 1× non-participating).</div>
+      <div class="check" data-n="05"><strong>Written severance</strong>Minimum 3 months + COBRA — this substitutes for the employee-review track record that doesn't exist.</div>
+      <div class="check" data-n="06"><strong>Remote &amp; travel terms in writing</strong>Fully-remote-from-CT status, a travel cap (days/month), expected Boston/customer-site cadence, who books/pays travel, and where classified sessions happen — the travel percentage is the single biggest family-lifestyle variable in this offer.</div>
+      <div class="check" data-n="07"><strong>Insurance bound before resigning</strong>Individual own-occupation LTD + level-term life while still insurable under RTX group rates; verify Code Metal's group life/LTD depth.</div>
+      <div class="check" data-n="08"><strong>Vacation reality check</strong>What did the median engineer actually take last year under "uncapped" PTO — and can the schedule flex around school pickup?</div>
+      <div class="check" data-n="09"><strong>Diligence basics</strong>Who runs engineering (Basumallik status)? 2026 revenue/backlog trajectory? WARMATRIX follow-on? Board composition?</div>
+      <div class="check" data-n="10"><strong>Household precondition</strong>9-month emergency fund (12 if single-income) in place before the resignation letter goes in.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= OPEN QUESTIONS ================= -->
+<section id="questions">
+  <div class="wrap">
+    <div class="sec-label">11 · Unresolved</div>
+    <h2 class="sec-title">What we still couldn't verify</h2>
+    <div class="oq">
+      <div class="oq-item"><strong>Is Ayon Basumallik still running engineering?</strong> Hired Dec 2024 as SVP Engineering &amp; Product, absent from the current exec page, LinkedIn still shows him employed. Unexplained engineering-leadership churn would be a material red flag.</div>
+      <div class="oq-item"><strong>Can the profitability claim be substantiated?</strong> "Profitable with positive cash flow" is company-sourced via a WIRED interview — unaudited. What is actual 2026 revenue and contracted backlog?</div>
+      <div class="oq-item"><strong>What happens to WARMATRIX after August 31, 2026?</strong> Signed follow-on, program-of-record transition, or recompete risk on the company's largest verified contract?</div>
+      <div class="oq-item"><strong>How much revenue is investor-affiliated?</strong> RTX and Bosch are both investors and customers. And are Boeing, Collins Aerospace, and NVIDIA actual customers — or just homepage logos?</div>
+      <div class="oq-item"><strong>Which team would he land on — and at what travel percentage?</strong> Cleared defense work with a DISS read-on preserves the clearance (remote is workable via unclassified-at-home + classified sessions on-site); commercial automotive/semiconductor/RF work lets it go stale within ~24 months. And the remote M&amp;S roles state no travel while the field role runs 30–75% — the offer letter must say which life this is.</div>
+      <div class="oq-item"><strong>Who sits on the board?</strong> Composition undisclosed. Accel's Steve Loughlin and Salesforce Ventures' Rob Keith are likely investor directors — unconfirmed.</div>
+      <div class="oq-item"><strong>What did the SPT acquisition cost</strong>, and how is Advanced RF Group integration reshaping engineering priorities and org structure?</div>
+      <div class="oq-item"><strong>What are real hours like?</strong> In-office expectations at the Boston hub, median engineer hours, and actual vacation taken over the past six months — zero independent data exists.</div>
+      <div class="oq-item"><strong>Option pool and dilution through a Series C</strong> — and is the preference stack a clean 1× non-participating ~$178M?</div>
+      <div class="oq-item"><strong>How dependent is the moat on frontier-lab progress?</strong> If verification and test-harness generation become features of Claude/GPT-class coding platforms, what remains defensible?</div>
+    </div>
+    <div class="callout">
+      <div class="co-label">The Panel's Last Word</div>
+      <p>This is <strong>a good company at a bad price, offering a genuinely better engineering life to a candidate whose geography makes the money work</strong> — as long as he never counts the equity and never boards the 30–75%-travel track. Take the remote Modeling &amp; Simulation-style seat only with the salary bar, travel cap, clearance read-on, severance, insurance, and cash reserve secured in writing before resignation day. If Code Metal balks at putting any of that on paper, <strong>that answer is itself the diligence result: stay at RTX.</strong></p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ================= METHOD ================= -->
+<section id="method">
+  <div class="wrap">
+    <div class="sec-label">12 · Methodology &amp; Sources</div>
+    <h2 class="sec-title">How this report was built</h2>
+    <p class="lede">A multi-agent deep-research pipeline: the question was decomposed into five research angles, searched in parallel, and every material claim was <strong>adversarially verified by three independent agents instructed to refute it</strong> (2/3 refutes kill a claim). A second targeted pass verified the Series B, employment signals, 2026 news, leadership, the bear case, and the Raytheon baseline — including primary federal contract data from USAspending.gov. A third pass researched the Connecticut reality: the RTX Farmington baseline, remote-work clearance mechanics (DoDI 1035.01, NISPOM 32 CFR 117.10), Code Metal's actual remote postings, CT↔MA tax rules, and cost-of-living deltas. The four expert-lens analyses were then run natively against the full three-pass dossier — each expert read every verified finding before writing — and a moderator synthesized the verdict.</p>
+
+    <div class="method-grid">
+      <div class="m-stat"><div class="n">122</div><div class="l">agents · 3 research passes + expert panel</div></div>
+      <div class="m-stat"><div class="n">30+</div><div class="l">sources fetched &amp; graded</div></div>
+      <div class="m-stat"><div class="n">130+</div><div class="l">claims extracted</div></div>
+      <div class="m-stat"><div class="n">50+</div><div class="l">claims surviving verification</div></div>
+    </div>
+
+    <div class="src-groups">
+      <div class="src-group">
+        <h5>Primary — Company &amp; Federal Data</h5>
+        <ul>
+          <li>codemetal.ai — homepage, /about, /careers, /news (funding, SPT acquisition, exec team)</li>
+          <li>USAspending.gov — four USAF prime contract awards incl. WARMATRIX FA239125CB041</li>
+          <li>Ashby job-board API — 22 postings, benefits, locations, clearance requirements</li>
+          <li>BusinessWire / PRNewswire — Series A &amp; B, SPT, Shen &amp; Basumallik appointments, Mint State Labs acquisition</li>
+        </ul>
+      </div>
+      <div class="src-group">
+        <h5>Investors</h5>
+        <ul>
+          <li>Accel — "Our investment in Code Metal" (Series A thesis, founder bios)</li>
+          <li>B Capital — "Translating code when failure is not an option" (Series B)</li>
+          <li>Salesforce Ventures — portfolio profile, "Verified Code for Mission-Critical Systems"</li>
+          <li>Shield Capital — "We Landed" podcast Ep. 24 with Peter Morales (May 2026)</li>
+        </ul>
+      </div>
+      <div class="src-group">
+        <h5>Press &amp; Market Context</h5>
+        <ul>
+          <li>WIRED (via MassRobotics) — Series B deep-dive, profitability claim, product detail</li>
+          <li>CNBC — Series A coverage; Anthropic-COBOL / IBM selloff (Feb 2026)</li>
+          <li>Fortune — "Defense tech boom or bubble?" (Jul 2, 2026)</li>
+          <li>GeekWire, Investing.com — Ryan Aytay departure &amp; arrival; Boston Globe — launch coverage</li>
+          <li>Military Times / af.mil — WarMatrix operational at GE 26; DARPA — TRACTOR program</li>
+        </ul>
+      </div>
+      <div class="src-group">
+        <h5>Employment &amp; Comp Benchmarks</h5>
+        <ul>
+          <li>levels.fyi — Raytheon (incl. Hartford/New Haven area) &amp; Anduril SWE compensation bands</li>
+          <li>Glassdoor — RTX/Raytheon ratings (3.6–3.8, WLB 4.0), RTX Farmington salaries; zero Code Metal reviews (verified absence)</li>
+          <li>h1bdata.info — zero Code Metal LCA records; Raytheon medians</li>
+          <li>ClearanceJobs / WARN trackers — clearance-currency rules; RTX layoff record</li>
+          <li>ZoomInfo / CB Insights / Built In / LinkedIn — headcount triangulation (~59; band 51–200)</li>
+        </ul>
+      </div>
+      <div class="src-group">
+        <h5>Connecticut &amp; Remote-Work Pass</h5>
+        <ul>
+          <li>DoDI 1035.01 (telework) &amp; 32 CFR 117.10 (NISPOM) — classified-work and clearance-sponsorship rules; DCSA DISS enrollment guidance</li>
+          <li>Ashby postings — Code Metal's 5 fully-remote roles, clearance requirements, FDE 30–75% travel spec; Anduril/Palantir FDE travel benchmarks</li>
+          <li>RTX Workday / Hartford Business Journal — Farmington campus function &amp; security-upgrade filing; rtx.com/locations</li>
+          <li>CT Mirror / WFSB / ClearanceJobs News — Pratt F135 contracts &amp; IAM agreement, Electric Boat &amp; Sikorsky hiring</li>
+          <li>mass.gov (830 CMR 62.5A) &amp; CT DRS SN 92-2 — nonresident sourcing and resident-credit tax rules; Tax Foundation; GBAR/Boston Globe &amp; realtor data — housing; child-care cost surveys</li>
+          <li>Occup. &amp; Environ. Medicine / U. Surrey–Lund / dual-earner commuting studies — travel &amp; commute effects on families</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Prepared July 15, 2026</strong> (revised same day for the Farmington, CT / remote-with-travel scenario) · Deep-research briefing on Code Metal, Inc. for a candidate currently employed at RTX's Farmington, Connecticut campus.</p>
+    <p><strong>Honest limitations:</strong> The four panel "experts" are AI-simulated analytical personas, not real people. Compensation figures for the candidate are market benchmarks, not his actual numbers. Code Metal's profitability claim is company-sourced and unaudited. Several logo-wall relationships (Boeing, Collins Aerospace, NVIDIA) could not be verified. The "mostly remote with travel" arrangement is the candidate's understanding, not a confirmed offer term — the actual role, travel percentage, and clearance read-on must come from the offer letter. All equity scenarios are labeled estimates and depend on grant size, terms, and market conditions that only an actual offer letter can pin down.</p>
+    <p><strong>This is research, not financial, legal, or career advice.</strong> Verify all material facts — especially clearance sponsorship, comp terms, and contract status — directly with Code Metal during interviews and in the written offer. Facts reflect public information as of July 15, 2026.</p>
+  </div>
+</footer>
+
+</body>
+</html>
